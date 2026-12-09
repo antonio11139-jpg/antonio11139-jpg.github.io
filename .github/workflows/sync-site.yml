@@ -1,0 +1,58 @@
+name: Auto-Update Site from Drive
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync site from Google Drive manifest
+        run: |
+          python3 - << 'EOF'
+          import io, json, pathlib, urllib.request, zipfile
+
+          MANIFEST_URL = "https://docs.google.com/document/d/1B1wtdtHjlUdlkng62HsG-SNaDBWDb4IELzT2WE4q0_I/export?format=txt"
+          req = urllib.request.Request(MANIFEST_URL, headers={"User-Agent": "Mozilla/5.0"})
+          raw = urllib.request.urlopen(req, timeout=20).read().decode("utf-8-sig").strip()
+          data = json.loads(raw)
+          ver = str(data.get("version", "")).strip()
+          zip_url = str(data.get("zip_url", "")).strip()
+
+          ver_file = pathlib.Path(".site_version")
+          cur_ver = ver_file.read_text(encoding="utf-8").strip() if ver_file.exists() else ""
+          if not ver or not zip_url or ver == cur_ver:
+              print(f"Up to date: {cur_ver}")
+              raise SystemExit(0)
+
+          z_req = urllib.request.Request(zip_url, headers={"User-Agent": "Mozilla/5.0"})
+          z_bytes = urllib.request.urlopen(z_req, timeout=30).read()
+          if not zipfile.is_zipfile(io.BytesIO(z_bytes)):
+              raise RuntimeError("Downloaded file is not a valid zip")
+
+          with zipfile.ZipFile(io.BytesIO(z_bytes)) as zf:
+              for name in zf.namelist():
+                  if name.startswith("/") or ".." in name or name.startswith(".github/"):
+                      continue
+                  if name.startswith("yandex_") or name.startswith("google"):
+                      continue
+                  zf.extract(name, ".")
+
+          ver_file.write_text(ver, encoding="utf-8")
+          print(f"Updated site to v{ver}")
+          EOF
+      - name: Commit and push if changed
+        run: |
+          git config user.name "AutoBot Deployer"
+          git config user.email "actions@github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-update site $(cat .site_version)"
+            git push
+          fi
