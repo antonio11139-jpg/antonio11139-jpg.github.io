@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Аналитика продаж на Playerok — учёт чистой прибыли, комиссий и себестоимости</title>
+  <meta name="yandex-verification" content="f139e20b57afac7e">
+  <link rel="canonical" href="https://autobot-playerok.ru/analitika.html">
+  <meta name="description" content="Считайте реальную чистую прибыль магазина на Playerok: автоматический вычет комиссий, себестоимости товаров и расходов на буст в топ, топ-5 товаров и экспорт в CSV." />
+  <meta name="keywords" content="аналитика playerok, учет продаж playerok, чистая прибыль плеерок, себестоимость playerok" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Аналитика продаж на Playerok — учёт чистой прибыли, комиссий и себестоимости" />
+  <meta property="og:description" content="Считайте реальную чистую прибыль магазина на Playerok: автоматический вычет комиссий, себестоимости товаров и расходов на буст в топ, топ-5 товаров и экспорт в CSV." />
+  <meta property="og:url" content="https://autobot-playerok.ru/analitika.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"Подтягивается ли себестоимость из автовыдачи автоматически?","acceptedAnswer":{"@type":"Answer","text":"Да. Достаточно указать себестоимость один раз в правиле автовыдачи — бот автоматически применит её ко всем заказам этого товара и пересчитает чистую прибыль."}},
+      {"@type":"Question","name":"Учитываются ли возвраты в аналитике?","acceptedAnswer":{"@type":"Answer","text":"Да, возвращённые заказы отображаются отдельной строкой и не завышают вашу выручку и прибыль."}}
+    ]
+  }
+  </script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #070913; color: #e2e8f0; }
+    .glass { background: rgba(17, 22, 41, 0.72); backdrop-filter: blur(14px); border: 1px solid rgba(148, 163, 184, 0.14); }
+    .glow-btn { background: linear-gradient(135deg, #06b6d4 0%, #6366f1 55%, #a855f7 100%); box-shadow: 0 10px 30px -8px rgba(99, 102, 241, 0.55); transition: transform 0.18s ease, filter 0.18s ease; }
+    .glow-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  </style>
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){
+          m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+          m[i].l=1*new Date();
+          for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+          k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+      })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114985244', 'ym');
+
+      ym(114985244, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+      document.addEventListener('click', function(ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="t.me/zohanshop_bot"]') : null;
+        if (!a || typeof ym !== 'function') return;
+        ym(114985244, 'reachGoal', 'click_tg_bot');
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('buy_7') !== -1) ym(114985244, 'reachGoal', 'click_buy_7');
+        else if (href.indexOf('buy_30') !== -1) ym(114985244, 'reachGoal', 'click_buy_30');
+        else if (href.indexOf('buy_90') !== -1) ym(114985244, 'reachGoal', 'click_buy_90');
+      });
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/114985244" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#070913]/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="/" class="flex items-center gap-2.5 text-base font-extrabold tracking-tight text-white">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-purple-500 text-sm font-black text-slate-950">A</span>
+        <span>AutoBot Playerok</span>
+      </a>
+      <nav class="hidden items-center gap-5 text-sm text-slate-300 md:flex">
+        <a href="/sravnenie.html" class="hover:text-cyan-300 transition">Сравнение</a>
+        <a href="/avtovydacha.html" class="hover:text-cyan-300 transition">Автовыдача</a>
+        <a href="/avtobust.html" class="hover:text-cyan-300 transition">Автобуст</a>
+        <a href="/analitika.html" class="hover:text-cyan-300 transition">Аналитика</a>
+      </nav>
+      <a href="https://t.me/zohanshop_bot?start=buy_7" target="_blank" rel="noopener" class="glow-btn rounded-xl px-4 py-2 text-xs font-bold text-white sm:text-sm">Тест 7 дн · 99 ₽</a>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+    <nav class="mb-5 text-xs text-slate-400">
+      <a href="/" class="hover:text-cyan-300">Главная</a> <span class="mx-1.5">/</span> <span class="text-slate-200">Аналитика чистой прибыли и себестоимости на Playerok</span>
+    </nav>
+
+    <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">Аналитика чистой прибыли и себестоимости на Playerok</h1>
+    <p class="mt-4 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">Видите реальный заработок каждого магазина в рублях — с автоматическим вычетом комиссий площадки, себестоимости и трат на продвижение.</p>
+
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href="https://t.me/zohanshop_bot?start=buy_7" target="_blank" rel="noopener" class="glow-btn rounded-2xl px-6 py-3.5 text-sm font-bold text-white">Попробовать 7 дней за 99 ₽</a>
+      <a href="https://t.me/zohanshop_bot?start=buy_30" target="_blank" rel="noopener" class="glass rounded-2xl px-6 py-3.5 text-sm font-semibold text-white hover:border-cyan-400/50 transition">Полный доступ 30 дней — 359 ₽</a>
+    </div>
+
+    <div class="mt-10 space-y-8">
+      
+<section class="grid gap-5 md:grid-cols-2">
+  <div class="glass rounded-3xl p-6">
+    <h2 class="text-xl font-bold text-white">Честная формула чистой прибыли</h2>
+    <p class="mt-3 text-sm leading-relaxed text-slate-300">Большинство продавцов на Playerok смотрят только на оборот и не видят реальной маржи. AutoBot считает точную чистую прибыль по каждому заказу и периоду (день, 7 дней, 30 дней, всё время):</p>
+    <ul class="mt-4 space-y-2 text-sm text-slate-200">
+      <li>• <b>Грязная выручка</b> по подтверждённым и ожидающим заказам</li>
+      <li>• <b>Минус комиссии</b> площадки (10% / 20%) и комиссия вывода</li>
+      <li>• <b>Минус себестоимость товаров</b> (автоматически из правил автовыдачи или вручную)</li>
+      <li>• <b>Минус расходы на Премиум-буст</b> в топ</li>
+      <li>• <b>= Итоговая чистая прибыль</b> в рублях + Топ-5 самых прибыльных товаров</li>
+    </ul>
+  </div>
+  <div class="glass rounded-3xl p-6">
+    <h2 class="text-xl font-bold text-white">Мультиаккаунт и выгрузка в Excel / CSV</h2>
+    <p class="mt-3 text-sm leading-relaxed text-slate-300">Если у вас несколько магазинов Playerok (до 7 на одном тарифе), бот показывает как общую сводку по всему бизнесу, так и детальную статистику по каждому магазину отдельно.</p>
+    <p class="mt-3 text-sm leading-relaxed text-slate-300">В любой момент можно в один клик выгрузить таблицу всех заказов в <b>CSV для Excel / Google Таблиц</b> со всеми комиссиями, себестоимостью и возвратами.</p>
+  </div>
+</section>
+
+    </div>
+
+    <section class="mt-12">
+      <h2 class="text-2xl font-bold text-white">Частые вопросы</h2>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        <div class="glass rounded-2xl p-5">
+          <h3 class="text-base font-bold text-white">Подтягивается ли себестоимость из автовыдачи автоматически?</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">Да. Достаточно указать себестоимость один раз в правиле автовыдачи — бот автоматически применит её ко всем заказам этого товара и пересчитает чистую прибыль.</p>
+        </div>
+<div class="glass rounded-2xl p-5">
+          <h3 class="text-base font-bold text-white">Учитываются ли возвраты в аналитике?</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">Да, возвращённые заказы отображаются отдельной строкой и не завышают вашу выручку и прибыль.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass mt-12 rounded-3xl p-6 text-center sm:p-10">
+      <h2 class="text-2xl font-extrabold text-white sm:text-3xl">Готовы автоматизировать магазин на Playerok?</h2>
+      <p class="mx-auto mt-2 max-w-xl text-sm text-slate-300 sm:text-base">Подключение за 2 минуты прямо с iPhone или Android. Пробный период 7 дней — 99 ₽, а при продлении дарим +3 дня на месяц или +10 дней на 3 месяца.</p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <a href="https://t.me/zohanshop_bot?start=buy_7" target="_blank" rel="noopener" class="glow-btn rounded-2xl px-6 py-3.5 text-sm font-bold text-white">Запустить @zohanshop_bot (99 ₽)</a>
+        <a href="/" class="glass rounded-2xl px-6 py-3.5 text-sm font-semibold text-slate-200 hover:text-white">На главную</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500">
+    <div class="mx-auto flex max-w-5xl flex-wrap justify-center gap-4 px-4">
+      <a href="/" class="hover:text-slate-300">Главная</a>
+      <a href="/sravnenie.html" class="hover:text-slate-300">Почему AutoBot</a>
+      <a href="/avtovydacha.html" class="hover:text-slate-300">Автовыдача 24/7</a>
+      <a href="/avtobust.html" class="hover:text-slate-300">Автобуст в топ</a>
+      <a href="/analitika.html" class="hover:text-slate-300">Аналитика прибыли</a>
+    </div>
+    <p class="mt-3">© 2026 AutoBot Playerok 24/7 · <a href="https://t.me/zohanshop_bot" class="text-cyan-400 hover:underline">@zohanshop_bot</a></p>
+  </footer>
+</body>
+</html>

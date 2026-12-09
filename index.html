@@ -6,12 +6,12 @@
   <title>AutoBot Playerok — Бот автовыдачи 24/7, авто-буст в топ и аналитика для Playerok</title>
   <meta name="yandex-verification" content="f139e20b57afac7e">
   <link rel="canonical" href="https://autobot-playerok.ru/">
-  <meta name="description" content="Полная автоматизация продаж на Playerok 24/7 прямо с телефона: мгновенная автовыдача ключей и аккаунтов, автоподтверждение, авто-буст в топ с часами пик, умные автоответы, честная аналитика прибыли и отдельный IP на каждый магазин. От 689 ₽/мес." />
+  <meta name="description" content="Полная автоматизация продаж на Playerok 24/7 прямо с телефона: мгновенная автовыдача ключей и аккаунтов, автоподтверждение, авто-буст в топ с часами пик, умные автоответы, честная аналитика прибыли и отдельный IP на каждый магазин. От 359 ₽/мес." />
   <meta name="keywords" content="бот playerok, автовыдача playerok, автоподтверждение playerok, автобуст playerok, бот для продавцов playerok, аналитика playerok" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="AutoBot Playerok — Автоматизация продаж на Playerok 24/7" />
-  <meta property="og:description" content="Написано от продавцов — продавцам. Автовыдача 24/7, авто-буст в топ, умные автоответы, честная аналитика прибыли и отдельный IP на каждый магазин. До 7 магазинов за 689 ₽/мес." />
-  <meta property="og:url" content="https://t.me/zohanshop_bot" />
+  <meta property="og:description" content="Написано от продавцов — продавцам. Автовыдача 24/7, авто-буст в топ, умные автоответы, честная аналитика прибыли и отдельный IP на каждый магазин. До 7 магазинов за 359 ₽/мес." />
+  <meta property="og:url" content="https://autobot-playerok.ru/" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -20,17 +20,24 @@
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Telegram, iOS, Android, Web",
     "description": "Telegram-бот для автоматизации продаж на Playerok: автовыдача 24/7, автоподтверждение, авто-буст в топ, напоминания, умные автоответы и аналитика чистой прибыли.",
+    "url": "https://autobot-playerok.ru/",
     "offers": [
       {
         "@type": "Offer",
+        "name": "Пробный доступ — 7 дней (1 раз)",
+        "price": "99",
+        "priceCurrency": "RUB"
+      },
+      {
+        "@type": "Offer",
         "name": "Полный доступ — 30 дней (до 7 магазинов)",
-        "price": "689",
+        "price": "359",
         "priceCurrency": "RUB"
       },
       {
         "@type": "Offer",
         "name": "Полный доступ — 90 дней (до 7 магазинов)",
-        "price": "1700",
+        "price": "689",
         "priceCurrency": "RUB"
       }
     ]
@@ -72,6 +79,28 @@
       color: #ffffff;
     }
   </style>
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){
+          m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+          m[i].l=1*new Date();
+          for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+          k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+      })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114985244', 'ym');
+
+      ym(114985244, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+      document.addEventListener('click', function(ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="t.me/zohanshop_bot"]') : null;
+        if (!a || typeof ym !== 'function') return;
+        ym(114985244, 'reachGoal', 'click_tg_bot');
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('buy_7') !== -1) ym(114985244, 'reachGoal', 'click_buy_7');
+        else if (href.indexOf('buy_30') !== -1) ym(114985244, 'reachGoal', 'click_buy_30');
+        else if (href.indexOf('buy_90') !== -1) ym(114985244, 'reachGoal', 'click_buy_90');
+      });
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/114985244" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
 </head>
 <body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
   <!-- Header -->
@@ -85,6 +114,7 @@
         </div>
       </a>
       <nav class="hidden items-center gap-6 text-sm text-slate-300 md:flex">
+        <a href="/sravnenie.html" class="font-medium text-cyan-300 hover:text-cyan-200 transition">Почему AutoBot</a>
         <a href="#features" class="transition hover:text-white">Возможности</a>
         <a href="#calc" class="transition hover:text-white">Калькулятор</a>
         <a href="#pricing" class="transition hover:text-white">Тарифы</a>
@@ -116,7 +146,7 @@
             ⚡️ Запустить в Telegram
           </a>
           <a href="#pricing" class="inline-flex items-center gap-2 rounded-2xl border border-slate-700 bg-slate-900/70 px-6 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-cyan-400/50 hover:text-white sm:text-base">
-            Пробный от 129 ₽
+            Пробный от 99 ₽
           </a>
         </div>
 
@@ -214,7 +244,7 @@
             <div class="mt-1 text-xs text-slate-400">на выдаче, ответах и пингах</div>
           </div>
           <div class="rounded-2xl border border-slate-800 bg-[#0b1020] p-5">
-            <div class="text-xs text-slate-400">Окупаемость тарифа (689 ₽)</div>
+            <div class="text-xs text-slate-400">Окупаемость тарифа (359 ₽)</div>
             <div id="calc-payback" class="mt-1.5 text-3xl font-extrabold text-emerald-400">3 заказа</div>
             <div class="mt-1 text-xs text-slate-400">дальше бот работает в плюс</div>
           </div>
@@ -250,7 +280,7 @@
         <div>
           <div class="text-sm font-semibold text-emerald-300">Пробный · 7 дней</div>
           <div class="mt-3 flex items-baseline gap-2">
-            <span class="text-4xl font-extrabold text-white">129 ₽</span>
+            <span class="text-4xl font-extrabold text-white">99 ₽</span>
             <span class="text-sm text-slate-400">/ 7 дней</span>
           </div>
           <ul class="mt-6 space-y-3 text-sm text-slate-300">
@@ -261,7 +291,7 @@
           </ul>
         </div>
         <button type="button" data-open-pay="7" class="mt-8 block w-full rounded-2xl border border-emerald-400/50 bg-emerald-500/15 py-3.5 text-center text-sm font-bold text-emerald-200 transition hover:bg-emerald-500/25 hover:text-white">
-          🧪 Попробовать 7 дней — 129 ₽
+          🧪 Попробовать 7 дней — 99 ₽
         </button>
       </div>
 
@@ -270,7 +300,7 @@
         <div>
           <div class="text-sm font-semibold text-cyan-300">Полный доступ · 30 дней</div>
           <div class="mt-3 flex items-baseline gap-2">
-            <span class="text-4xl font-extrabold text-white">689 ₽</span>
+            <span class="text-4xl font-extrabold text-white">359 ₽</span>
             <span class="text-sm text-slate-400">/ 30 дней</span>
           </div>
           <ul class="mt-6 space-y-3 text-sm text-slate-300">
@@ -281,19 +311,19 @@
           </ul>
         </div>
         <button type="button" data-open-pay="30" class="mt-8 block w-full rounded-2xl border border-cyan-400/50 bg-cyan-500/15 py-3.5 text-center text-sm font-bold text-cyan-200 transition hover:bg-cyan-500/25 hover:text-white">
-          🟣 Оплатить 30 дней — 689 ₽
+          🟣 Оплатить 30 дней — 359 ₽
         </button>
       </div>
 
       <!-- 90 days -->
       <div class="glass relative flex flex-col justify-between rounded-3xl border-purple-500/50 p-7 shadow-xl shadow-purple-950/40">
         <div class="absolute -top-3.5 right-6 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 px-3.5 py-1 text-xs font-bold text-white">
-          🔥 Выгода 367 ₽
+          🔥 Выгода 388 ₽
         </div>
         <div>
           <div class="text-sm font-semibold text-purple-300">Полный доступ · 90 дней</div>
           <div class="mt-3 flex items-baseline gap-2">
-            <span class="text-4xl font-extrabold text-white">1 700 ₽</span>
+            <span class="text-4xl font-extrabold text-white">689 ₽</span>
             <span class="text-sm text-slate-400">/ 90 дней (~567 ₽/мес)</span>
           </div>
           <ul class="mt-6 space-y-3 text-sm text-slate-300">
@@ -304,7 +334,7 @@
           </ul>
         </div>
         <button type="button" data-open-pay="90" class="glow-btn mt-8 block w-full rounded-2xl py-3.5 text-center text-sm font-bold text-white">
-          🟣 Оплатить 90 дней — 1 700 ₽
+          🟣 Оплатить 90 дней — 689 ₽
         </button>
       </div>
     </div>
@@ -317,6 +347,40 @@
   </section>
 
   <!-- Footer -->
+  
+  <!-- SEO Guides & Comparisons Hub -->
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Подробные разборы</span>
+        <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Всё о работе бота для Playerok</h2>
+      </div>
+      <a href="/sravnenie.html" class="text-sm font-medium text-cyan-300 hover:text-cyan-200">Сравнить форматы работы →</a>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <a href="/sravnenie.html" class="glass group rounded-2xl p-5 transition hover:border-cyan-400/40">
+        <div class="text-xs font-semibold text-cyan-300">СРАВНЕНИЕ 2026</div>
+        <h3 class="mt-2 text-base font-bold text-white group-hover:text-cyan-200">AutoBot vs ручная работа и скрипты</h3>
+        <p class="mt-2 text-xs leading-relaxed text-slate-400">Сравнение облачного бота 24/7 с ручным ведением магазина и локальными скриптами на ПК.</p>
+      </a>
+      <a href="/avtovydacha.html" class="glass group rounded-2xl p-5 transition hover:border-cyan-400/40">
+        <div class="text-xs font-semibold text-indigo-300">АВТОВЫДАЧА 24/7</div>
+        <h3 class="mt-2 text-base font-bold text-white group-hover:text-cyan-200">Автовыдача ключей и аккаунтов</h3>
+        <p class="mt-2 text-xs leading-relaxed text-slate-400">Очередь уникальных товаров, загрузка .txt, автовыполнение и перевыставление лота.</p>
+      </a>
+      <a href="/avtobust.html" class="glass group rounded-2xl p-5 transition hover:border-cyan-400/40">
+        <div class="text-xs font-semibold text-purple-300">БУСТ В ТОП</div>
+        <h3 class="mt-2 text-base font-bold text-white group-hover:text-cyan-200">Автоподнятие с лимитом бюджета</h3>
+        <p class="mt-2 text-xs leading-relaxed text-slate-400">Удержание в топ-N выдачи, часы пик по МСК и жёсткий дневной стоп-бюджет.</p>
+      </a>
+      <a href="/analitika.html" class="glass group rounded-2xl p-5 transition hover:border-cyan-400/40">
+        <div class="text-xs font-semibold text-emerald-300">ФИНАНСЫ</div>
+        <h3 class="mt-2 text-base font-bold text-white group-hover:text-cyan-200">Учёт чистой прибыли и себестоимости</h3>
+        <p class="mt-2 text-xs leading-relaxed text-slate-400">Автовычет комиссий, закупочной цены и расходов на буст + выгрузка в CSV.</p>
+      </a>
+    </div>
+  </section>
+
   <footer class="border-t border-slate-800/80 py-10">
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left">
       <div class="flex items-center gap-3">
@@ -342,7 +406,7 @@
         🟣 ЮMoney · СБП · Карты РФ · ЮKassa
       </div>
       <h3 id="pay-modal-title" class="mt-3 text-xl font-extrabold text-white">Оформление подписки — 30 дней</h3>
-      <p id="pay-modal-sub" class="mt-1 text-sm text-slate-300">К оплате: <b class="text-cyan-300">689 ₽</b> · до 7 магазинов · все функции открыты</p>
+      <p id="pay-modal-sub" class="mt-1 text-sm text-slate-300">К оплате: <b class="text-cyan-300">359 ₽</b> · до 7 магазинов · все функции открыты</p>
 
       <div class="mt-4 space-y-2.5 rounded-2xl border border-slate-800 bg-[#0b1020] p-4 text-xs text-slate-300">
         <div>1️⃣ Нажми кнопку ниже — откроется бот с уже выбранным тарифом.</div>
@@ -419,7 +483,7 @@
 
     const FAQS = [
       { q: 'Нужен ли компьютер, чтобы бот работал?', a: 'Нет. Бот работает на облачном сервере 24/7, а всё управление, загрузка ключей, аналитика и ответы покупателям идут прямо с телефона в Telegram.' },
-      { q: 'Сколько магазинов можно подключить?', a: 'В едином тарифе «Полный доступ» (689 ₽ за 30 дней или 1 700 ₽ за 90 дней) можно подключить до 7 магазинов Playerok с полным функционалом без ограничений.' },
+      { q: 'Сколько магазинов можно подключить?', a: 'В едином тарифе «Полный доступ» (359 ₽ за 30 дней или 689 ₽ за 90 дней) можно подключить до 7 магазинов Playerok с полным функционалом без ограничений.' },
       { q: 'Безопасно ли подключать несколько магазинов?', a: 'Да. Каждому магазину автоматически назначается отдельный быстрый IP (с автозаменой при сбое), а все токены хранятся в зашифрованном виде.' },
       { q: 'Как выдаются аккаунты, если у поставщика есть доп. почта?', a: 'В очереди автовыдачи можно добавлять любые доп. комментарии через символ | (например, login:pass | Почта: mail@...) — бот красиво отформатирует сообщение покупателю.' },
       { q: 'Как проходит оплата и подключение?', a: 'Выбираете 30 или 90 дней прямо в боте, оплачиваете через ЮMoney, СБП или карту РФ (ЮKassa), после чего мгновенно открывается авторизация первого магазина по почте.' },
@@ -460,7 +524,7 @@
       const orders = Number(document.getElementById('calc-orders').value || 15);
       const check = Number(document.getElementById('calc-check').value || 250);
       const hours = Math.round((orders * 4 * 30) / 60);
-      const payback = Math.max(1, Math.ceil(689 / Math.max(1, check)));
+      const payback = Math.max(1, Math.ceil(359 / Math.max(1, check)));
       const rev = orders * check * 30;
       document.getElementById('calc-orders-val').textContent = `${orders} заказов`;
       document.getElementById('calc-check-val').textContent = `${check.toLocaleString('ru-RU')} ₽`;
@@ -508,9 +572,9 @@
     renderFaq();
 
     const PAY_PLANS = {
-      '7': { title: 'Пробный доступ на 7 дней (1 раз)', price: '129 ₽', link: 'https://t.me/zohanshop_bot?start=buy_7' },
-      '30': { title: 'Подписка на 30 дней (+3 дн. бонус после пробного)', price: '689 ₽', link: 'https://t.me/zohanshop_bot?start=buy_30' },
-      '90': { title: 'Подписка на 90 дней (+10 дн. бонус после пробного)', price: '1 700 ₽', link: 'https://t.me/zohanshop_bot?start=buy_90' }
+      '7': { title: 'Пробный доступ на 7 дней (1 раз)', price: '99 ₽', link: 'https://t.me/zohanshop_bot?start=buy_7' },
+      '30': { title: 'Подписка на 30 дней (+3 дн. бонус после пробного)', price: '359 ₽', link: 'https://t.me/zohanshop_bot?start=buy_30' },
+      '90': { title: 'Подписка на 90 дней (+10 дн. бонус после пробного)', price: '689 ₽', link: 'https://t.me/zohanshop_bot?start=buy_90' }
     };
     const payModal = document.getElementById('pay-modal');
     function openPayModal(days) {
