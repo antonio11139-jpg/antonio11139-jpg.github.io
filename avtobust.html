@@ -18,7 +18,7 @@
     "@type": "FAQPage",
     "mainEntity": [
       {"@type":"Question","name":"Может ли бот потратить больше установленного дневного лимита?","acceptedAnswer":{"@type":"Answer","text":"Нет. Перед каждым поднятием бот проверяет сумму уже потраченных средств плюс стоимость нового буста — если сумма превышает лимит, буст не выполняется."}},
-      {"@type":"Question","name":"Можно ли быстро поменять порог или лимит на одном лоте?","acceptedAnswer":{"@type":"Answer","text":"Да, прямо в карточке лота в Telegram доступны кнопки «Изменить порог», «Изменить лимит» и «Обнулить лимит сейчас»."}}
+      {"@type":"Question","name":"Можно ли быстро поменять порог или лимит на одном лоте?","acceptedAnswer":{"@type":"Answer","text":"Да, прямо в карточке лота в Telegram доступны кнопки «🎯 Изменить порог», «💰 Изменить лимит», «⚙️ Перенастроить всё» и «🔄 Сбросить дневной лимит»."}}
     ]
   }
   </script>
@@ -105,9 +105,22 @@
   </div>
 </section>
 
+<section class="grid gap-5 md:grid-cols-2">
+  <div class="glass rounded-3xl p-6">
+    <div class="text-xs font-bold uppercase text-amber-300">4. Умная автопауза</div>
+    <h2 class="mt-2 text-lg font-bold text-white">Автопауза снятых с продажи лотов</h2>
+    <p class="mt-2 text-sm text-slate-300">Если вы временно сняли товар с продажи на Playerok, бот сам переводит его буст на паузу ⏸ и автоматически включает обратно, как только вы вернёте лот на витрину.</p>
+  </div>
+  <div class="glass rounded-3xl p-6">
+    <div class="text-xs font-bold uppercase text-sky-300">5. Точечное управление</div>
+    <h2 class="mt-2 text-lg font-bold text-white">Поднятие одного лота и сброс лимитов</h2>
+    <p class="mt-2 text-sm text-slate-300">Внутри карточки любого товара есть кнопка <b>«⬆️ Поднять этот лот сейчас»</b> (чтобы не трогать остальные), а также <b>«🔄 Сбросить дневной лимит»</b> по одному лоту или <b>«🔄 Сбросить лимиты (все лоты)»</b> сразу.</p>
+  </div>
+</section>
+
 <section class="glass rounded-3xl p-6 sm:p-8">
   <h2 class="text-xl font-bold text-white sm:text-2xl">Полный контроль расходов на продвижение</h2>
-  <p class="mt-3 text-sm leading-relaxed text-slate-300">Каждый рубль, потраченный на Премиум-поднятия, автоматически фиксируется и вычитается в <a href="/analitika.html" class="text-cyan-300 underline">финансовой аналитике</a>. Вы всегда видите, окупается ли буст по конкретному магазину.</p>
+  <p class="mt-3 text-sm leading-relaxed text-slate-300">Каждый рубль, потраченный на <b>⬆️ буст в топ</b> и <b>⭐️ Премиум-размещение</b>, автоматически фиксируется и раздельно вычитается в <a href="/analitika.html" class="text-cyan-300 underline">финансовой аналитике</a>. Вы всегда видите, окупается ли продвижение по конкретному магазину.</p>
 </section>
 
     </div>
@@ -121,7 +134,7 @@
         </div>
 <div class="glass rounded-2xl p-5">
           <h3 class="text-base font-bold text-white">Можно ли быстро поменять порог или лимит на одном лоте?</h3>
-          <p class="mt-2 text-sm leading-relaxed text-slate-300">Да, прямо в карточке лота в Telegram доступны кнопки «Изменить порог», «Изменить лимит» и «Обнулить лимит сейчас».</p>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">Да, прямо в карточке лота в Telegram доступны кнопки «🎯 Изменить порог», «💰 Изменить лимит», «⚙️ Перенастроить всё» и «🔄 Сбросить дневной лимит».</p>
         </div>
       </div>
     </section>
@@ -144,7 +157,7 @@
       <a href="/avtobust.html" class="hover:text-slate-300">Автобуст в топ</a>
       <a href="/analitika.html" class="hover:text-slate-300">Аналитика прибыли</a>
     </div>
-    <p class="mt-3">© 2026 AutoBot Playerok 24/7 · <a href="https://t.me/zohanshop_bot" class="text-cyan-400 hover:underline">@zohanshop_bot</a></p>
+    <p class="mt-3">© 2026 AutoBot Playerok 24/7 · <a href="https://t.me/zohanshop_bot" class="text-cyan-400 hover:underline">@zohanshop_bot</a> · <a href="https://t.me/autobot_playerok" target="_blank" rel="noopener" class="text-cyan-400 hover:underline">Канал @autobot_playerok</a></p>
   </footer>
 </body>
 </html>
