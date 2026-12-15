@@ -48,4 +48,16 @@
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
+  <url>
+    <loc>https://autobot-playerok.ru/privacy.html</loc>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://autobot-playerok.ru/offer.html</loc>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://autobot-playerok.ru/cookies.html</loc>
+    <priority>0.3</priority>
+  </url>
 </urlset>

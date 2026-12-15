@@ -27,10 +27,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #070913; color: #e2e8f0; }
-    .glass { background: rgba(17, 22, 41, 0.72); backdrop-filter: blur(14px); border: 1px solid rgba(148, 163, 184, 0.14); }
-    .glow-btn { background: linear-gradient(135deg, #06b6d4 0%, #6366f1 55%, #a855f7 100%); box-shadow: 0 10px 30px -8px rgba(99, 102, 241, 0.55); transition: transform 0.18s ease, filter 0.18s ease; }
-    .glow-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #09090b; color: #fafafa; }
+    .glass { background: #111114; border: 1px solid rgba(255, 255, 255, 0.085); }
+    .glow-btn { background: #fafafa; color: #09090b !important; font-weight: 600; transition: background-color 0.15s ease, transform 0.15s ease; }
+    .glow-btn:hover { background: #e4e4e7; transform: translateY(-1px); }
   </style>
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
@@ -56,18 +56,18 @@
   <!-- /Yandex.Metrika counter -->
 </head>
 <body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#070913]/85 backdrop-blur-md">
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#09090b]/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
       <a href="/" class="flex items-center gap-2.5 text-base font-extrabold tracking-tight text-white">
-        <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-purple-500 text-sm font-black text-slate-950">A</span>
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/10 bg-zinc-900 font-mono text-xs font-bold text-white">AP</span>
         <span>AutoBot Playerok</span>
       </a>
       <nav class="hidden items-center gap-4 text-sm text-slate-300 md:flex">
-        <a href="/avtovydacha.html" class="hover:text-cyan-300 transition">Автовыдача</a>
-        <a href="/avtobust.html" class="hover:text-cyan-300 transition">Автобуст</a>
-        <a href="/avtopodtverzhdenie.html" class="hover:text-cyan-300 transition">Автоподтверждение</a>
-        <a href="/avtootvety.html" class="hover:text-cyan-300 transition">Автоответы</a>
-        <a href="/analitika.html" class="hover:text-cyan-300 transition">Аналитика</a>
+        <a href="/avtovydacha.html" class="hover:text-emerald-400 transition">Автовыдача</a>
+        <a href="/avtobust.html" class="hover:text-emerald-400 transition">Автобуст</a>
+        <a href="/avtopodtverzhdenie.html" class="hover:text-emerald-400 transition">Автоподтверждение</a>
+        <a href="/avtootvety.html" class="hover:text-emerald-400 transition">Автоответы</a>
+        <a href="/analitika.html" class="hover:text-emerald-400 transition">Аналитика</a>
       </nav>
       <a href="https://t.me/zohanshop_bot?start=buy_7" target="_blank" rel="noopener" class="glow-btn rounded-xl px-4 py-2 text-xs font-bold text-white sm:text-sm">7 дней бесплатно</a>
     </div>
@@ -75,7 +75,7 @@
 
   <main class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
     <nav class="mb-5 text-xs text-slate-400">
-      <a href="/" class="hover:text-cyan-300">Главная</a> <span class="mx-1.5">/</span> <span class="text-slate-200">Умные автоответы и быстрые шаблоны для Playerok</span>
+      <a href="/" class="hover:text-emerald-400">Главная</a> <span class="mx-1.5">/</span> <span class="text-slate-200">Умные автоответы и быстрые шаблоны для Playerok</span>
     </nav>
 
     <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">Умные автоответы и быстрые шаблоны для Playerok</h1>
@@ -89,7 +89,7 @@
     <div class="mt-10 space-y-8">
       <section class="grid gap-5 md:grid-cols-3">
   <div class="glass rounded-3xl p-6">
-    <div class="text-xs font-bold uppercase text-cyan-300">1. Понимание опечаток</div>
+    <div class="text-xs font-bold uppercase text-emerald-400">1. Понимание опечаток</div>
     <h2 class="mt-2 text-lg font-bold text-white">Умный поиск по фразам</h2>
     <p class="mt-2 text-sm text-slate-300">Бот распознаёт частые вопросы («как активировать», «гарантия», «не работает») даже с 1–2 опечатками и мгновенно присылает точную инструкцию.</p>
   </div>
@@ -106,7 +106,7 @@
 </section>
 <section class="glass rounded-3xl p-6 sm:p-8">
   <h2 class="text-xl font-bold text-white sm:text-2xl">Приветствие покупателя без навязчивости</h2>
-  <p class="mt-3 text-sm leading-relaxed text-slate-300">Модуль приветствия встречает покупателя сразу после оплаты (1 раз на клиента или на каждый заказ). Его можно синхронизировать с <a href="/avtovydacha.html" class="text-cyan-300 underline">автовыдачей</a> и <a href="/avtopodtverzhdenie.html" class="text-cyan-300 underline">автоподтверждением</a>, чтобы сообщения приходили в идеальном порядке.</p>
+  <p class="mt-3 text-sm leading-relaxed text-slate-300">Модуль приветствия встречает покупателя сразу после оплаты (1 раз на клиента или на каждый заказ). Его можно синхронизировать с <a href="/avtovydacha.html" class="text-emerald-400 underline">автовыдачей</a> и <a href="/avtopodtverzhdenie.html" class="text-emerald-400 underline">автоподтверждением</a>, чтобы сообщения приходили в идеальном порядке.</p>
 </section>
     </div>
 
@@ -134,7 +134,7 @@
     </section>
   </main>
 
-  <footer class="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500">
+  <footer class="border-t border-white/10 py-8 text-center text-xs text-slate-500">
     <div class="mx-auto flex max-w-5xl flex-wrap justify-center gap-4 px-4">
       <a href="/" class="hover:text-slate-300">Главная</a>
       <a href="/sravnenie.html" class="hover:text-slate-300">Почему AutoBot</a>
@@ -145,7 +145,8 @@
       <a href="/avtovystavlenie.html" class="hover:text-slate-300">Автовыставление</a>
       <a href="/analitika.html" class="hover:text-slate-300">Аналитика прибыли</a>
     </div>
-    <p class="mt-3">© 2026 AutoBot Playerok 24/7 · <a href="https://t.me/zohanshop_bot" class="text-cyan-400 hover:underline">@zohanshop_bot</a> · <a href="https://t.me/autobot_playerok" target="_blank" rel="noopener" class="text-cyan-400 hover:underline">Канал @autobot_playerok</a></p>
-  </footer>
+    <p class="mt-3">© 2026 AutoBot Playerok 24/7 · <a href="https://t.me/zohanshop_bot" class="text-emerald-400 hover:underline">@zohanshop_bot</a> · <a href="https://t.me/autobot_playerok" target="_blank" rel="noopener" class="text-emerald-400 hover:underline">Канал @autobot_playerok</a></p>
+    <div class="mt-4 flex flex-wrap items-center justify-center gap-4 text-[11px] text-zinc-500"><span>© 2026 AutoBot Playerok · Независимый сервис, не аффилирован с Playerok</span><a href="/privacy.html" class="hover:text-zinc-300 underline">Политика конфиденциальности</a><a href="/offer.html" class="hover:text-zinc-300 underline">Публичная оферта</a><a href="/cookies.html" class="hover:text-zinc-300 underline">Cookie и ПДн</a></div>
+</footer>
 </body>
 </html>
