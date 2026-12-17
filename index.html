@@ -3,13 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AutoBot Playerok 24/7 — Telegram-бот автовыдачи, аналитики и ROI для Playerok</title>
-  <meta name="description" content="Telegram-бот автоматизации продаж на Playerok 24/7: мгновенная автовыдача, честная чистая прибыль с учётом Премиума и буста, юнит-экономика (ROI), автовыставление, умные ответы и до 7 магазинов." />
+  <title>AutoBot Playerok 24/7 — Telegram-бот автовыдачи, буста и прибыли для Playerok</title>
+  <meta name="yandex-verification" content="f139e20b57afac7e" />
+  <meta name="description" content="Telegram-бот автоматизации продаж на Playerok 24/7: автовыдача ключей и кодов, умный буст в топ, честная прибыль с ROI, отчёт по дням 1–365 дн. и до 7 магазинов со своим IP." />
   <link rel="canonical" href="https://autobot-playerok.ru/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="AutoBot Playerok 24/7 — Бот автопродаж и аналитики в Telegram" />
-  <meta property="og:description" content="Автовыдача 24/7, реальный учёт Премиума и буста, юнит-экономика (ROI) по товарам и управление до 7 магазинов Playerok прямо из Telegram." />
+  <meta property="og:title" content="AutoBot Playerok 24/7 — Telegram-бот автовыдачи, буста и прибыли для Playerok" />
+  <meta property="og:description" content="Telegram-бот автоматизации продаж на Playerok 24/7: автовыдача ключей и кодов, умный буст в топ, честная прибыль с ROI, отчёт по дням 1–365 дн. и до 7 магазинов со своим IP." />
   <meta property="og:url" content="https://autobot-playerok.ru/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"Безопасно ли подключать магазин? Нужен ли пароль?","acceptedAnswer":{"@type":"Answer","text":"Пароль от Playerok не требуется. Вход выполняется по одноразовому коду с почты, токены хранятся в зашифрованном виде, а каждому подключённому магазину бот автоматически выдаёт отдельный защищённый IP с автозаменой при сбое."}},
+      {"@type":"Question","name":"Как бот считает чистую прибыль, Премиум и буст?","acceptedAnswer":{"@type":"Answer","text":"Бот синхронизирует сделки и реальные списания Премиума и буста из истории баланса Playerok, вычитает комиссии 10%/20%, вывод 6% и себестоимость, а также строит Юнит-экономику (ROI) по каждому товару и отчёт по дням за 1–365 дней."}},
+      {"@type":"Question","name":"Нужно ли держать компьютер или телефон включённым?","acceptedAnswer":{"@type":"Answer","text":"Нет. Бот работает в облаке 24/7 — достаточно один раз настроить его в Telegram за пару минут."}},
+      {"@type":"Question","name":"Сколько магазинов можно подключить на одной подписке?","acceptedAnswer":{"@type":"Answer","text":"До 7 магазинов Playerok одновременно на любом тарифе — с отдельным IP, копированием настроек и общей аналитикой."}}
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -24,7 +37,7 @@
 
       ym(114985244, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
       document.addEventListener('click', function(ev) {
-        var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="t.me/zohanshop_bot"]') : null;
+        var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="zohanshop_bot"]') : null;
         if (!a || typeof ym !== 'function') return;
         ym(114985244, 'reachGoal', 'click_tg_bot');
         var href = a.getAttribute('href') || '';
@@ -37,475 +50,553 @@
   <!-- /Yandex.Metrika counter -->
   <style>
     :root {
-      --tg-bg: #0e1621;
-      --tg-bg-deep: #0a1018;
-      --tg-surface: #17212b;
-      --tg-surface-2: #1c2836;
-      --tg-btn: #232e3c;
-      --tg-btn-hover: #2b3b4e;
-      --tg-blue: #2aabee;
-      --tg-blue-hover: #229ed9;
-      --tg-blue-soft: rgba(42, 171, 238, 0.14);
-      --tg-green: #22c55e;
-      --tg-green-soft: rgba(34, 197, 94, 0.14);
-      --tg-amber: #f59e0b;
-      --tg-text: #f5f7fa;
-      --tg-muted: #8b9bb0;
-      --tg-border: rgba(255, 255, 255, 0.07);
-      --tg-border-strong: rgba(42, 171, 238, 0.35);
-      --radius-msg: 16px;
-      --radius-btn: 10px;
+      --bg: #0f0c24;
+      --bg-2: #151130;
+      --surface: rgba(27, 23, 58, 0.78);
+      --surface-solid: #191538;
+      --surface-hover: rgba(36, 30, 76, 0.92);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --muted: #a6b0cf;
+      --cyan: #22d3ee;
+      --blue: #3b82f6;
+      --violet: #a78bfa;
+      --purple: #7c3aed;
+      --gold: #fbbf24;
+      --green: #34d399;
+      --radius: 20px;
+      --radius-sm: 12px;
       --max-w: 1120px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: var(--tg-bg);
-      background-image: radial-gradient(rgba(42, 171, 238, 0.055) 1px, transparent 1px);
-      background-size: 24px 24px;
-      color: var(--tg-text);
-      line-height: 1.55;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 68% 48% at 14% 8%, rgba(124, 58, 237, 0.30), transparent 62%),
+        radial-gradient(ellipse 56% 44% at 86% 12%, rgba(6, 182, 212, 0.22), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 50% 95%, rgba(99, 102, 241, 0.16), transparent 65%),
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.58;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
     .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
 
-    /* Telegram-style Top Bar */
+    /* Topbar */
     .topbar {
       position: sticky; top: 0; z-index: 60;
-      background: rgba(23, 33, 43, 0.92);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--tg-border);
+      background: rgba(15, 12, 36, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
       display: flex; align-items: center; justify-content: space-between;
-      height: 64px; gap: 16px;
+      height: 68px; gap: 16px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .bot-ava {
-      width: 40px; height: 40px; border-radius: 50%;
-      background: linear-gradient(135deg, #2aabee, #1d74b8);
-      display: grid; place-items: center; font-size: 20px; font-weight: 800;
-      box-shadow: 0 0 0 2px rgba(42, 171, 238, 0.25);
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
+    .brand-ico {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(135deg, #22d3ee, #7c3aed);
+      display: grid; place-items: center; font-size: 18px;
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
       flex-shrink: 0;
     }
-    .brand-title { font-size: 15px; font-weight: 700; line-height: 1.2; }
-    .brand-sub { font-size: 12px; color: var(--tg-blue); display: flex; align-items: center; gap: 6px; }
-    .dot-online { width: 7px; height: 7px; border-radius: 50%; background: var(--tg-green); display: inline-block; }
-    .nav { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--tg-muted); }
-    .nav a:hover { color: var(--tg-text); }
-    .btn-tg {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      background: var(--tg-blue); color: #fff; font-weight: 600; font-size: 14px;
-      padding: 10px 18px; border-radius: var(--radius-btn); border: none; cursor: pointer;
-      transition: background 0.15s, transform 0.1s;
+    .brand-name span {
+      background: linear-gradient(90deg, #38bdf8, #a78bfa);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .btn-tg:hover { background: var(--tg-blue-hover); }
-    .btn-tg:active { transform: scale(0.98); }
-    .btn-inline {
+    .nav { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 500; color: var(--muted); }
+    .nav a { transition: color 0.15s; }
+    .nav a:hover, .nav a.active { color: #fff; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+
+    /* Buttons */
+    .btn-primary {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      background: var(--tg-btn); color: var(--tg-text); font-weight: 600; font-size: 14px;
-      padding: 10px 16px; border-radius: var(--radius-btn); border: 1px solid var(--tg-border);
-      cursor: pointer; transition: background 0.15s, border-color 0.15s;
+      background: linear-gradient(135deg, #22d3ee 0%, #3b82f6 52%, #7c3aed 100%);
+      color: #fff; font-weight: 700; font-size: 15px;
+      padding: 13px 24px; border-radius: var(--radius-sm); border: none; cursor: pointer;
+      box-shadow: 0 10px 28px rgba(34, 211, 238, 0.28), inset 0 1px 0 rgba(255,255,255,0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
     }
-    .btn-inline:hover { background: var(--tg-btn-hover); border-color: rgba(255,255,255,0.14); }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(56, 189, 248, 0.42), inset 0 1px 0 rgba(255,255,255,0.35);
+      filter: brightness(1.06);
+    }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-primary.btn-sm { padding: 9px 16px; font-size: 13.5px; }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text); font-weight: 600; font-size: 15px;
+      padding: 13px 20px; border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer; transition: background 0.15s, border-color 0.15s, transform 0.15s;
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.11); border-color: rgba(167, 139, 250, 0.5); transform: translateY(-1px); }
+    .btn-ghost.btn-sm { padding: 9px 14px; font-size: 13.5px; }
 
     /* Hero */
-    .hero { padding: 48px 0 56px; }
+    .hero { padding: 54px 0 36px; }
     .hero-grid {
-      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: center;
+      display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 40px; align-items: center;
     }
-    .pill {
+    .gold-pill {
       display: inline-flex; align-items: center; gap: 8px;
-      background: var(--tg-blue-soft); color: #7cd0ff;
-      border: 1px solid rgba(42, 171, 238, 0.28);
-      padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
-      margin-bottom: 18px;
+      background: linear-gradient(90deg, rgba(124, 58, 237, 0.25), rgba(251, 191, 36, 0.14));
+      border: 1px solid rgba(251, 191, 36, 0.48);
+      color: #fde68a;
+      padding: 7px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; margin-bottom: 20px;
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.14);
     }
     h1 {
-      font-size: clamp(30px, 4.4vw, 46px); font-weight: 800; line-height: 1.12;
-      letter-spacing: -0.02em; margin-bottom: 16px;
+      font-size: clamp(34px, 4.8vw, 54px); font-weight: 800; line-height: 1.08;
+      letter-spacing: -0.03em; margin-bottom: 18px;
     }
-    h1 span { color: var(--tg-blue); }
-    .hero-desc { font-size: 16px; color: var(--tg-muted); margin-bottom: 24px; max-width: 520px; }
+    h1 .grad {
+      background: linear-gradient(95deg, #22d3ee 0%, #60a5fa 45%, #a78bfa 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-desc { font-size: 16.5px; color: var(--muted); max-width: 510px; margin-bottom: 26px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
-    .hero-actions .btn-tg, .hero-actions .btn-inline { padding: 13px 20px; font-size: 15px; }
-    .trust-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .trust-chip {
-      font-size: 13px; color: var(--tg-muted);
-      background: var(--tg-surface); border: 1px solid var(--tg-border);
-      padding: 6px 12px; border-radius: 8px;
+    .hero-trust {
+      display: flex; flex-wrap: wrap; gap: 14px; font-size: 13.5px; color: var(--muted);
     }
-    .trust-chip b { color: var(--tg-text); font-weight: 600; }
+    .hero-trust span { display: inline-flex; align-items: center; gap: 6px; }
+    .hero-trust b { color: #e2e8f0; font-weight: 600; }
 
-    /* Interactive Telegram Bot Phone/Chat Mockup */
-    .tg-window {
-      background: var(--tg-bg-deep);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    /* Smartphone Showcase (Variant 3B signature) */
+    .phone-stage {
+      position: relative; display: flex; justify-content: center; align-items: center;
+      padding: 16px 12px 24px;
     }
-    .tg-win-header {
-      background: var(--tg-surface);
-      padding: 12px 16px;
-      display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 1px solid var(--tg-border);
+    .phone-glow {
+      position: absolute; width: 320px; height: 320px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.28), rgba(124, 58, 237, 0.24) 48%, transparent 72%);
+      filter: blur(24px); pointer-events: none; z-index: 0;
     }
-    .tg-win-left { display: flex; align-items: center; gap: 10px; }
-    .tg-win-ava {
-      width: 34px; height: 34px; border-radius: 50%;
-      background: linear-gradient(135deg, #2aabee, #1d74b8);
-      display: grid; place-items: center; font-size: 16px;
+    .phone-frame {
+      position: relative; z-index: 1;
+      width: 286px;
+      background: linear-gradient(165deg, #1e1b40 0%, #110e29 100%);
+      border: 2px solid rgba(167, 139, 250, 0.34);
+      border-radius: 36px;
+      padding: 12px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(255,255,255,0.06) inset;
+      transform: rotate(2.5deg);
+      transition: transform 0.3s ease;
     }
-    .tg-win-name { font-size: 14px; font-weight: 700; line-height: 1.2; }
-    .tg-win-status { font-size: 12px; color: var(--tg-blue); }
-    .tg-win-badge {
-      font-size: 11px; color: var(--tg-muted); background: var(--tg-btn);
-      padding: 4px 8px; border-radius: 6px;
+    .phone-frame:hover { transform: rotate(0deg); }
+    .phone-notch {
+      width: 84px; height: 18px; background: #090717; border-radius: 999px;
+      margin: 2px auto 12px;
     }
-    .tg-chat-body {
-      padding: 16px;
-      background-color: #0e1621;
-      background-image: radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px);
-      background-size: 18px 18px;
+    .phone-screen {
+      background: #14112e; border-radius: 24px; padding: 14px;
+      border: 1px solid rgba(255,255,255,0.07);
     }
-    .tg-bubble {
-      background: var(--tg-surface);
-      border: 1px solid var(--tg-border);
-      border-radius: 14px 14px 14px 4px;
-      padding: 14px 15px;
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: var(--tg-text);
+    .ph-head {
+      display: flex; align-items: center; gap: 9px; padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px;
+    }
+    .ph-ava {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: linear-gradient(135deg, #22d3ee, #7c3aed);
+      display: grid; place-items: center; font-size: 15px; flex-shrink: 0;
+    }
+    .ph-title { font-size: 13px; font-weight: 700; line-height: 1.2; }
+    .ph-sub { font-size: 11px; color: var(--cyan); }
+    .ph-profit-box {
+      background: linear-gradient(145deg, rgba(52, 211, 153, 0.13), rgba(34, 211, 238, 0.08));
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      border-radius: 16px; padding: 13px; margin-bottom: 12px;
+    }
+    .ph-profit-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
+    .ph-num { font-size: 26px; font-weight: 800; color: var(--green); line-height: 1.05; letter-spacing: -0.02em; }
+    .ph-meta { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+    .ph-meta b { color: #e2e8f0; }
+    .ph-checks { display: grid; gap: 8px; }
+    .ph-check {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px; padding: 8px 10px; font-size: 12px; color: #e2e8f0;
+    }
+    .ph-check i { color: var(--green); font-style: normal; font-weight: 800; }
+
+    .float-pill {
+      position: absolute; z-index: 2;
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(20, 16, 46, 0.92);
+      backdrop-filter: blur(12px);
+      border-radius: 16px; padding: 10px 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+    }
+    .float-pill.cyan {
+      left: 0; bottom: 26px;
+      border: 1px solid rgba(34, 211, 238, 0.55);
+      box-shadow: 0 0 26px rgba(34, 211, 238, 0.22), 0 12px 30px rgba(0,0,0,0.45);
+    }
+    .float-pill.gold {
+      right: 0; bottom: 8px;
+      border: 1px solid rgba(251, 191, 36, 0.58);
+      box-shadow: 0 0 26px rgba(251, 191, 36, 0.20), 0 12px 30px rgba(0,0,0,0.45);
+    }
+    .fp-ico { font-size: 20px; line-height: 1; }
+    .fp-lbl { font-size: 11px; color: var(--muted); line-height: 1.15; }
+    .fp-val { font-size: 14px; font-weight: 800; line-height: 1.2; }
+    .float-pill.cyan .fp-val { color: #67e8f9; }
+    .float-pill.gold .fp-val { color: #fde047; }
+
+    /* Neon Feature Cards (4 core cards) */
+    .cards-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px; }
+    .neon-card {
       position: relative;
-      min-height: 245px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px;
+      border: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
-    .tg-bubble .t-head { font-weight: 700; margin-bottom: 8px; display: block; }
-    .tg-bubble .t-line { display: block; margin-bottom: 3px; color: #dbe5f0; }
-    .tg-bubble .t-muted { color: var(--tg-muted); font-size: 12.5px; }
-    .tg-bubble .t-green { color: var(--tg-green); font-weight: 700; }
-    .tg-bubble .t-amber { color: var(--tg-amber); font-weight: 600; }
-    .tg-bubble .t-time {
-      display: block; text-align: right; font-size: 11px; color: var(--tg-muted); margin-top: 8px;
+    .neon-card:hover { transform: translateY(-4px); }
+    .neon-card.c-cyan { border-color: rgba(34, 211, 238, 0.34); background: linear-gradient(160deg, rgba(34, 211, 238, 0.10), var(--surface) 58%); }
+    .neon-card.c-cyan:hover { border-color: rgba(34, 211, 238, 0.72); box-shadow: 0 14px 34px rgba(34, 211, 238, 0.16); }
+    .neon-card.c-violet { border-color: rgba(167, 139, 250, 0.36); background: linear-gradient(160deg, rgba(139, 92, 246, 0.12), var(--surface) 58%); }
+    .neon-card.c-violet:hover { border-color: rgba(167, 139, 250, 0.75); box-shadow: 0 14px 34px rgba(139, 92, 246, 0.18); }
+    .neon-card.c-gold { border-color: rgba(251, 191, 36, 0.34); background: linear-gradient(160deg, rgba(251, 191, 36, 0.10), var(--surface) 58%); }
+    .neon-card.c-gold:hover { border-color: rgba(251, 191, 36, 0.72); box-shadow: 0 14px 34px rgba(251, 191, 36, 0.16); }
+    .neon-card.c-mint { border-color: rgba(52, 211, 153, 0.34); background: linear-gradient(160deg, rgba(52, 211, 153, 0.10), var(--surface) 58%); }
+    .neon-card.c-mint:hover { border-color: rgba(52, 211, 153, 0.72); box-shadow: 0 14px 34px rgba(52, 211, 153, 0.16); }
+
+    .nc-ico {
+      width: 44px; height: 44px; border-radius: 13px;
+      display: grid; place-items: center; font-size: 22px; margin-bottom: 14px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255,255,255,0.1);
     }
-    .tg-kb {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px;
+    .neon-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .neon-card p { font-size: 13.8px; color: var(--muted); margin-bottom: 16px; }
+    .nc-link {
+      font-size: 13px; font-weight: 700; color: #7dd3fc;
+      display: inline-flex; align-items: center; gap: 5px;
     }
-    .tg-kb-btn {
-      background: rgba(35, 46, 60, 0.92);
-      color: var(--tg-text);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 9px;
-      padding: 9px 10px;
-      font-size: 13px; font-weight: 600;
-      cursor: pointer; text-align: center;
-      transition: background 0.14s, border-color 0.14s, color 0.14s;
-    }
-    .tg-kb-btn:hover { background: var(--tg-btn-hover); }
-    .tg-kb-btn.active {
-      background: rgba(42, 171, 238, 0.22);
-      border-color: var(--tg-blue);
-      color: #9ad9ff;
-    }
-    .tg-kb-cta {
-      grid-column: 1 / -1;
-      background: rgba(42, 171, 238, 0.16);
-      border: 1px solid rgba(42, 171, 238, 0.4);
-      color: #8dd4ff;
-    }
-    .tg-kb-cta:hover { background: var(--tg-blue); color: #fff; }
-    .tg-hint {
-      text-align: center; font-size: 12px; color: var(--tg-muted);
-      padding: 10px 14px; background: var(--tg-surface); border-top: 1px solid var(--tg-border);
-    }
+    .nc-link:hover { color: #fff; }
 
     /* Sections */
-    section { padding: 48px 0; }
-    .sec-head { margin-bottom: 26px; }
-    .sec-tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--tg-blue); margin-bottom: 6px; }
-    .sec-title { font-size: clamp(24px, 3vw, 32px); font-weight: 800; margin-bottom: 8px; }
-    .sec-sub { color: var(--tg-muted); font-size: 15px; max-width: 640px; }
+    section { padding: 52px 0; }
+    .sec-head { margin-bottom: 28px; }
+    .sec-tag {
+      font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--cyan); margin-bottom: 8px;
+    }
+    .sec-title { font-size: clamp(26px, 3.2vw, 36px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .sec-sub { color: var(--muted); font-size: 15.5px; max-width: 620px; }
 
-    /* Telegram Message Cards Grid */
-    .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .msg-card {
-      background: var(--tg-surface);
-      border: 1px solid var(--tg-border);
-      border-radius: var(--radius-msg);
-      padding: 20px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      transition: border-color 0.15s, transform 0.15s;
-    }
-    .msg-card:hover { border-color: var(--tg-border-strong); transform: translateY(-2px); }
-    .msg-card-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-    .msg-ico {
-      width: 38px; height: 38px; border-radius: 10px; background: var(--tg-btn);
-      display: grid; place-items: center; font-size: 19px; flex-shrink: 0;
-    }
-    .msg-card h3 { font-size: 16px; font-weight: 700; }
-    .msg-card p { font-size: 14px; color: var(--tg-muted); margin-bottom: 14px; }
-    .msg-card-foot {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 100%; padding: 8px 12px; border-radius: 8px;
-      background: var(--tg-btn); font-size: 13px; font-weight: 600; color: #9ad9ff;
-      transition: background 0.14s;
-    }
-    .msg-card-foot:hover { background: var(--tg-btn-hover); }
-
-    /* Steps as Telegram Chat Dialogue */
-    .steps-chat {
-      background: var(--tg-surface);
-      border: 1px solid var(--tg-border);
-      border-radius: 20px;
-      padding: 24px;
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-    }
-    .step-bubble {
-      background: var(--tg-bg);
-      border: 1px solid var(--tg-border);
-      border-radius: 14px;
-      padding: 18px;
+    /* Steps */
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
     }
     .step-num {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 28px; height: 28px; border-radius: 50%;
-      background: var(--tg-blue-soft); color: var(--tg-blue);
-      font-weight: 800; font-size: 13px; margin-bottom: 10px;
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(34,211,238,0.22), rgba(124,58,237,0.32));
+      border: 1px solid rgba(34,211,238,0.45);
+      color: #67e8f9; font-weight: 800; font-size: 15px;
+      display: grid; place-items: center; margin-bottom: 14px;
     }
-    .step-bubble h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
-    .step-bubble p { font-size: 13.5px; color: var(--tg-muted); }
+    .step-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .step-card p { font-size: 14px; color: var(--muted); }
 
     /* Pricing */
-    .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .price-card {
-      background: var(--tg-surface);
-      border: 1px solid var(--tg-border);
-      border-radius: var(--radius-msg);
-      padding: 24px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 26px;
       display: flex; flex-direction: column;
     }
     .price-card.featured {
-      border-color: var(--tg-blue);
-      box-shadow: 0 0 0 1px rgba(42, 171, 238, 0.25), 0 16px 40px rgba(0,0,0,0.35);
-      background: linear-gradient(180deg, rgba(42,171,238,0.08), var(--tg-surface) 45%);
+      border-color: rgba(251, 191, 36, 0.62);
+      background: linear-gradient(170deg, rgba(124, 58, 237, 0.24), rgba(251, 191, 36, 0.08) 42%, var(--surface) 100%);
+      box-shadow: 0 18px 46px rgba(124, 58, 237, 0.24);
     }
-    .price-badge {
+    .p-badge {
       display: inline-block; align-self: flex-start;
-      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-      background: var(--tg-btn); color: var(--tg-muted); margin-bottom: 12px;
+      font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+      background: rgba(255,255,255,0.08); color: #cbd5e1; margin-bottom: 14px;
     }
-    .price-card.featured .price-badge { background: var(--tg-blue); color: #fff; }
-    .price-val { font-size: 34px; font-weight: 800; line-height: 1.1; margin-bottom: 4px; }
-    .price-sub { font-size: 13px; color: var(--tg-muted); margin-bottom: 16px; }
-    .price-list { list-style: none; margin-bottom: 22px; flex: 1; }
-    .price-list li { font-size: 14px; color: #dbe5f0; margin-bottom: 8px; padding-left: 20px; position: relative; }
-    .price-list li::before { content: "✓"; color: var(--tg-green); font-weight: 800; position: absolute; left: 0; }
-    .ref-bar {
-      margin-top: 16px;
-      background: var(--tg-surface);
-      border: 1px solid var(--tg-border);
-      border-radius: 14px;
-      padding: 16px 20px;
+    .price-card.featured .p-badge {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #16112d;
+    }
+    .p-val { font-size: 38px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; margin-bottom: 6px; }
+    .p-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+    .p-list { list-style: none; display: grid; gap: 9px; margin-bottom: 24px; flex: 1; }
+    .p-list li { font-size: 14px; color: #e2e8f0; padding-left: 22px; position: relative; }
+    .p-list li::before { content: "✓"; color: var(--green); font-weight: 800; position: absolute; left: 0; }
+    .ref-banner {
+      margin-top: 18px;
+      background: linear-gradient(90deg, rgba(34,211,238,0.12), rgba(124,58,237,0.16));
+      border: 1px solid rgba(167,139,250,0.32);
+      border-radius: 16px; padding: 18px 22px;
       display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-      font-size: 14px;
+      font-size: 14.5px;
     }
 
-    /* Guides & FAQ */
-    .guides-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .guide-chip {
-      background: var(--tg-surface); border: 1px solid var(--tg-border);
-      padding: 10px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 600;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .guide-chip:hover { background: var(--tg-btn); border-color: var(--tg-border-strong); }
-
-    .faq-list { display: grid; gap: 10px; }
+    /* FAQ */
+    .faq-grid { display: grid; gap: 10px; }
     details.faq-item {
-      background: var(--tg-surface); border: 1px solid var(--tg-border);
-      border-radius: 14px; padding: 15px 18px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px 20px;
+      transition: border-color 0.15s;
     }
+    details.faq-item[open] { border-color: rgba(34, 211, 238, 0.36); }
     details.faq-item summary {
-      font-weight: 700; font-size: 15px; cursor: pointer; list-style: none;
+      font-weight: 700; font-size: 15.5px; cursor: pointer; list-style: none;
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
-    details.faq-item summary::after { content: "+"; color: var(--tg-blue); font-size: 20px; font-weight: 600; }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; color: var(--cyan); font-size: 22px; font-weight: 600; line-height: 1; }
     details.faq-item[open] summary::after { content: "−"; }
-    details.faq-item p { margin-top: 10px; font-size: 14px; color: var(--tg-muted); }
+    details.faq-item p { margin-top: 10px; font-size: 14.2px; color: var(--muted); }
+
+    /* Subpage Article & Table Styles */
+    .breadcrumbs { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .breadcrumbs a:hover { color: var(--cyan); }
+    .sub-hero { padding: 42px 0 24px; }
+    .sub-hero h1 { font-size: clamp(28px, 4vw, 44px); margin-bottom: 14px; }
+    .sub-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .sub-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .glass-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+    }
+    .glass-box h2 { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+    .glass-box h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .glass-box p, .glass-box li { font-size: 14.5px; color: var(--muted); }
+    .glass-box ul { padding-left: 18px; display: grid; gap: 8px; margin-top: 10px; }
+    .glass-box strong, .glass-box b { color: #f1f5f9; }
+    .tag-kicker { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; display: block; }
+    .k-cyan { color: var(--cyan); }
+    .k-violet { color: var(--violet); }
+    .k-gold { color: var(--gold); }
+    .k-green { color: var(--green); }
+
+    .cmp-wrap { overflow-x: auto; }
+    table.cmp { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 14px; }
+    table.cmp th { text-align: left; padding: 12px 14px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); border-bottom: 1px solid rgba(255,255,255,0.12); }
+    table.cmp th.hi { color: var(--cyan); }
+    table.cmp td { padding: 14px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #dbe5f5; }
+    table.cmp td.hi { color: var(--green); font-weight: 700; }
+    table.cmp td.dim { color: var(--muted); }
+
+    .cta-box {
+      margin-top: 32px; text-align: center;
+      background: linear-gradient(135deg, rgba(34,211,238,0.12), rgba(124,58,237,0.22));
+      border: 1px solid rgba(167,139,250,0.38);
+      border-radius: 24px; padding: 36px 24px;
+    }
+    .cta-box h2 { font-size: clamp(22px, 3vw, 30px); font-weight: 800; margin-bottom: 10px; }
+    .cta-box p { color: var(--muted); max-width: 560px; margin: 0 auto 22px; font-size: 15px; }
+
+    /* Legal Prose */
+    .prose-legal h1 { font-size: clamp(24px, 3.2vw, 34px); margin-bottom: 8px; }
+    .prose-legal h2 { font-size: 18px; font-weight: 700; color: #fff; margin: 24px 0 10px; }
+    .prose-legal p { margin-bottom: 12px; color: var(--muted); font-size: 14.5px; }
+    .prose-legal ul { padding-left: 20px; margin-bottom: 14px; display: grid; gap: 7px; color: var(--muted); font-size: 14.5px; }
+    .prose-legal a { color: var(--cyan); text-decoration: underline; }
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--tg-border);
-      background: var(--tg-surface);
-      padding: 32px 0 40px;
-      margin-top: 24px;
-      font-size: 13.5px;
-      color: var(--tg-muted);
+      border-top: 1px solid var(--border);
+      background: rgba(11, 8, 28, 0.85);
+      padding: 36px 0 42px; margin-top: 28px;
+      font-size: 13.5px; color: var(--muted);
     }
-    .foot-grid { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
-    .foot-links { display: flex; flex-wrap: wrap; gap: 16px; }
-    .foot-links a:hover { color: var(--tg-text); }
-    .foot-disclaimer { margin-top: 18px; font-size: 12px; color: #6d7f96; max-width: 820px; }
+    .foot-top { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 22px; }
+    .foot-guides { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .foot-guides a { color: #cbd5e1; font-size: 13.5px; transition: color 0.15s; }
+    .foot-guides a:hover { color: var(--cyan); }
+    .foot-legal { display: flex; flex-wrap: wrap; gap: 16px; }
+    .foot-legal a:hover { color: #fff; }
+    .foot-disc { margin-top: 14px; font-size: 12px; color: #7480a1; max-width: 820px; }
 
-    /* Modal */
+    /* Modal & Cookie Bar */
     .modal-bg {
       position: fixed; inset: 0; z-index: 100;
-      background: rgba(5, 10, 16, 0.78); backdrop-filter: blur(6px);
+      background: rgba(7, 5, 20, 0.80); backdrop-filter: blur(8px);
       display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-bg.open { display: flex; }
     .modal-card {
-      background: var(--tg-surface); border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 18px; padding: 24px; max-width: 430px; width: 100%;
+      background: #171336; border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 22px; padding: 26px; max-width: 430px; width: 100%;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.65);
     }
-    .modal-card h3 { font-size: 19px; margin-bottom: 8px; }
-    .modal-card p { font-size: 14px; color: var(--tg-muted); margin-bottom: 16px; }
-    .modal-legal { font-size: 12px; color: #7a8da6; margin-top: 12px; line-height: 1.45; }
-    .modal-legal a { color: var(--tg-blue); text-decoration: underline; }
+    .modal-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+    .modal-card p { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+    .modal-legal { font-size: 12px; color: #8b96b8; margin-top: 14px; line-height: 1.45; }
+    .modal-legal a { color: var(--cyan); text-decoration: underline; }
 
-    /* Cookie Banner */
     .cookie-bar {
       position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
       z-index: 90; width: calc(100% - 32px); max-width: 680px;
-      background: rgba(23, 33, 43, 0.96); border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 14px; padding: 13px 16px;
+      background: rgba(23, 19, 54, 0.96); border: 1px solid rgba(167,139,250,0.32);
+      border-radius: 16px; padding: 14px 18px;
       display: none; align-items: center; justify-content: space-between; gap: 14px;
-      box-shadow: 0 12px 36px rgba(0,0,0,0.5); font-size: 13px; color: var(--tg-muted);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.55); font-size: 13px; color: var(--muted);
     }
     .cookie-bar.show { display: flex; }
-    .cookie-bar a { color: var(--tg-blue); text-decoration: underline; }
+    .cookie-bar a { color: var(--cyan); text-decoration: underline; }
 
-    @media (max-width: 920px) {
-      .hero-grid, .cards-grid, .steps-chat, .price-grid { grid-template-columns: 1fr; }
+    @media (max-width: 960px) {
+      .hero-grid, .cards-4, .steps-grid, .price-grid, .sub-grid-3, .sub-grid-2 { grid-template-columns: 1fr; }
       .nav { display: none; }
-      .hero { padding: 28px 0 36px; }
+      .hero { padding: 32px 0 24px; }
+      .phone-frame { transform: none; width: 100%; max-width: 304px; }
+      .float-pill.cyan { left: 4px; bottom: 6px; }
+      .float-pill.gold { right: 4px; bottom: -10px; }
+      .phone-stage { padding-bottom: 34px; }
+    }
+    @media (min-width: 640px) and (max-width: 960px) {
+      .cards-4 { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
 <body>
-
 <header class="topbar">
   <div class="wrap topbar-inner">
     <a href="/" class="brand">
-      <div class="bot-ava">⚡</div>
-      <div>
-        <div class="brand-title">AutoBot Playerok 24/7</div>
-        <div class="brand-sub"><span class="dot-online"></span> бот · онлайн 24/7</div>
-      </div>
+      <div class="brand-ico">⚡</div>
+      <div class="brand-name">AutoBot <span>Playerok</span></div>
     </a>
     <nav class="nav">
-      <a href="#features">Модули</a>
-      <a href="#steps">Запуск</a>
-      <a href="#pricing">Тарифы</a>
-      <a href="#faq">FAQ</a>
+      <a href="/#features">Функции</a>
+      <a href="/#steps">Запуск</a>
+      <a href="/#pricing">Тарифы</a>
+      <a href="/sravnenie.html">Почему AutoBot</a>
+      <a href="/#faq">FAQ</a>
     </nav>
-    <a class="btn-tg" href="https://t.me/zohanshop_bot?start=buy_7" target="_blank" rel="noopener">Открыть в Telegram</a>
+    <div class="top-actions">
+      <a class="btn-ghost btn-sm" href="https://t.me/autobot_playerok" target="_blank" rel="noopener">Канал</a>
+      <a class="btn-primary btn-sm" href="https://t.me/zohanshop_bot?start=buy_7" target="_blank" rel="noopener">Попробовать</a>
+    </div>
   </div>
 </header>
-
 <main>
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="pill">⚡ Telegram-бот для продавцов Playerok · до 7 магазинов</div>
-        <h1>Продажи на Playerok на автопилоте — <span>прямо в Telegram</span></h1>
-        <p class="hero-desc">
-          Мгновенная автовыдача 24/7, автовыставление, умные ответы и честная чистая прибыль с автоматическим вычетом Премиума, буста, комиссий и Юнит-экономикой (ROI) по каждому товару.
-        </p>
-        <div class="hero-actions">
-          <a class="btn-tg" href="https://t.me/zohanshop_bot?start=buy_7" target="_blank" rel="noopener">🎁 Попробовать 7 дней бесплатно</a>
-          <a class="btn-inline" href="https://t.me/autobot_playerok" target="_blank" rel="noopener">📢 Канал @autobot_playerok</a>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="gold-pill">⭐ Бот в Telegram · 24/7 · до 7 магазинов</div>
+          <h1>AutoBot <span class="grad">Playerok</span></h1>
+          <p class="hero-desc">
+            Простая автоматизация продаж на Playerok прямо с телефона: мгновенная автовыдача 24/7, умный буст в топ, честная прибыль с ROI и отдельный защищённый IP на каждый магазин.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="https://t.me/zohanshop_bot?start=buy_7" target="_blank" rel="noopener">🎁 7 дней бесплатно →</a>
+            <a class="btn-ghost" href="#steps">Как запустить за 2 мин</a>
+          </div>
+          <div class="hero-trust">
+            <span>🔑 Вход по <b>коду с почты</b></span>
+            <span>🛡 <b>Без пароля</b> + свой IP</span>
+            <span>💳 От <b>230 ₽/мес</b></span>
+          </div>
         </div>
-        <div class="trust-row">
-          <div class="trust-chip">🔑 Вход по <b>коду с почты</b> за 10 сек</div>
-          <div class="trust-chip">🛡 <b>Без передачи</b> пароля</div>
-          <div class="trust-chip">💳 От <b>230 ₽/мес</b></div>
-        </div>
-      </div>
 
-      <!-- Interactive Telegram Bot Preview -->
-      <div class="tg-window" aria-label="Интерактивный предпросмотр бота в Telegram">
-        <div class="tg-win-header">
-          <div class="tg-win-left">
-            <div class="tg-win-ava">⚡</div>
-            <div>
-              <div class="tg-win-name">AutoBot Playerok 24/7</div>
-              <div class="tg-win-status">бот</div>
+        <div class="phone-stage" aria-label="Пример экрана AutoBot Playerok в Telegram">
+          <div class="phone-glow"></div>
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="ph-head">
+                <div class="ph-ava">⚡</div>
+                <div>
+                  <div class="ph-title">AutoBot | Playerok</div>
+                  <div class="ph-sub">бот · онлайн 24/7</div>
+                </div>
+              </div>
+              <div class="ph-profit-box">
+                <div class="ph-profit-top">
+                  <div>
+                    <div class="ph-num">+2 840 ₽</div>
+                    <div class="ph-meta">Чистая прибыль · <b>маржа 65%</b></div>
+                  </div>
+                  <svg width="68" height="34" viewBox="0 0 68 34" fill="none" aria-hidden="true">
+                    <path d="M2 28 C14 26, 20 18, 30 20 C40 22, 48 10, 65 5" stroke="#34d399" stroke-width="2.8" stroke-linecap="round"/>
+                    <circle cx="65" cy="5" r="3.5" fill="#34d399"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="ph-checks">
+                <div class="ph-check"><i>✓</i><span>Товар выдан покупателю за 1.2 сек</span></div>
+                <div class="ph-check"><i>✓</i><span>Премиум и буст учтены в ROI</span></div>
+                <div class="ph-check"><i>✓</i><span>Лот возвращён на витрину 24/7</span></div>
+              </div>
             </div>
           </div>
-          <div class="tg-win-badge">Живой интерфейс</div>
-        </div>
-        <div class="tg-chat-body">
-          <div class="tg-bubble" id="tg-screen"></div>
-          <div class="tg-kb">
-            <button type="button" class="tg-kb-btn active" data-tab="stats">📈 Аналитика</button>
-            <button type="button" class="tg-kb-btn" data-tab="roi">💎 Юнит-экономика</button>
-            <button type="button" class="tg-kb-btn" data-tab="delivery">🎁 Автовыдача</button>
-            <button type="button" class="tg-kb-btn" data-tab="panel">🎛 Панель бота</button>
-            <a class="tg-kb-btn tg-kb-cta" href="https://t.me/zohanshop_bot?start=buy_7" target="_blank" rel="noopener">🚀 Запустить этот бот в Telegram →</a>
+          <div class="float-pill cyan">
+            <div class="fp-ico">⚡</div>
+            <div>
+              <div class="fp-lbl">Автовыдача</div>
+              <div class="fp-val">1.2 сек</div>
+            </div>
+          </div>
+          <div class="float-pill gold">
+            <div class="fp-ico">👑</div>
+            <div>
+              <div class="fp-lbl">Буст по лимиту</div>
+              <div class="fp-val">ТОП-1</div>
+            </div>
           </div>
         </div>
-        <div class="tg-hint">Нажимай на кнопки выше — так бот выглядит и работает внутри Telegram</div>
       </div>
-    </div>
-  </section>
 
-  <section id="features">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-tag">Модули панели управления</div>
-        <h2 class="sec-title">Всё управление магазином — в знакомых кнопках Telegram</h2>
-        <p class="sec-sub">Никаких сложных сайтов и таблиц. Каждый модуль включается в один тап прямо с телефона.</p>
-      </div>
-      <div class="cards-grid">
-        <div class="msg-card">
+      <div id="features" class="cards-4">
+        <a class="neon-card c-cyan" href="/avtovydacha.html">
           <div>
-            <div class="msg-card-top"><div class="msg-ico">🎁</div><h3>Автовыдача 24/7</h3></div>
-            <p>Выдаёт одноразовые ключи, общие аккаунты, инструкции и даже свежий код с сайта по запросу покупателя — сразу после оплаты, пока ты спишь.</p>
+            <div class="nc-ico">🎁</div>
+            <h3>Автовыдача 24/7</h3>
+            <p>Ключи, общие аккаунты, .txt, гайды и свежий <b>код с сайта</b> по запросу покупателя — сразу после оплаты.</p>
           </div>
-          <a class="msg-card-foot" href="/avtovydacha.html">Подробнее об автовыдаче →</a>
-        </div>
+          <span class="nc-link">Подробнее →</span>
+        </a>
 
-        <div class="msg-card">
+        <a class="neon-card c-violet" href="/avtobust.html">
           <div>
-            <div class="msg-card-top"><div class="msg-ico">📈</div><h3>Честная прибыль и 💎 ROI</h3></div>
-            <p>Автоматически подтягивает сделки и реальные списания Премиума и буста из истории баланса, вычитает комиссии 10%/20%, вывод 6% и себестоимость. Показывает маржу по каждому товару.</p>
+            <div class="nc-ico">🚀</div>
+            <h3>Буст и перевыставление</h3>
+            <p>Проверяет живую позицию в категории, поднимает в «часы пик» по дневному лимиту и возвращает проданные лоты.</p>
           </div>
-          <a class="msg-card-foot" href="/analitika.html">Подробнее об аналитике →</a>
-        </div>
+          <span class="nc-link">Подробнее →</span>
+        </a>
 
-        <div class="msg-card">
+        <a class="neon-card c-gold" href="/analitika.html">
           <div>
-            <div class="msg-card-top"><div class="msg-ico">♻️</div><h3>Автовыставление и ⬆️ Буст</h3></div>
-            <p>Возвращает проданный лот на витрину в режиме Умный / Премиум / Бесплатно 0 ₽ и поднимает карточки в топ строго в рамках твоего дневного лимита.</p>
+            <div class="nc-ico">📈</div>
+            <h3>Прибыль, ROI и отчёт</h3>
+            <p>Считает чистую прибыль с вычетом комиссий 10%/20%, вывода 6%, Премиума и буста + отчёт по дням за 1–365 дн.</p>
           </div>
-          <a class="msg-card-foot" href="/avtovystavlenie.html">Подробнее об автовыставлении →</a>
-        </div>
+          <span class="nc-link">Подробнее →</span>
+        </a>
 
-        <div class="msg-card">
+        <a class="neon-card c-mint" href="/avtootvety.html">
           <div>
-            <div class="msg-card-top"><div class="msg-ico">🏁</div><h3>Автоподтверждение и ⏳ Пинги</h3></div>
-            <p>Сам нажимает «Товар передан» после автовыдачи и вежливо напоминает покупателю подтвердить заказ с учётом ночного окна по МСК.</p>
+            <div class="nc-ico">🛡</div>
+            <h3>Ответы и свой IP</h3>
+            <p>Умные автоответы с опечатками, автоподтверждение, пинги и автоматический выделенный IP на каждый магазин.</p>
           </div>
-          <a class="msg-card-foot" href="/avtopodtverzhdenie.html">Подробнее о подтверждениях →</a>
-        </div>
-
-        <div class="msg-card">
-          <div>
-            <div class="msg-card-top"><div class="msg-ico">🧠</div><h3>Умные ответы и шаблоны</h3></div>
-            <p>Отвечает на частые вопросы покупателей даже с опечатками и даёт кнопки быстрых ответов в 1 клик прямо в уведомлениях Telegram.</p>
-          </div>
-          <a class="msg-card-foot" href="/avtootvety.html">Подробнее об автоответах →</a>
-        </div>
-
-        <div class="msg-card">
-          <div>
-            <div class="msg-card-top"><div class="msg-ico">🏪</div><h3>До 7 магазинов в одном боте</h3></div>
-            <p>Подключай несколько аккаунтов с отдельным IP/прокси, копируй шаблоны между магазинами и получай ежедневную сводку в точное время по МСК.</p>
-          </div>
-          <a class="msg-card-foot" href="/sravnenie.html">Сравнение возможностей →</a>
-        </div>
+          <span class="nc-link">Подробнее →</span>
+        </a>
       </div>
     </div>
   </section>
@@ -513,24 +604,25 @@
   <section id="steps">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-tag">Быстрый старт</div>
+        <div class="sec-tag">Простой старт</div>
         <h2 class="sec-title">Запуск занимает 2 минуты с телефона</h2>
+        <p class="sec-sub">Никаких серверов, скриптов и сложных таблиц — бот сам проведёт через быструю 1-минутную настройку.</p>
       </div>
-      <div class="steps-chat">
-        <div class="step-bubble">
+      <div class="steps-grid">
+        <div class="step-card">
           <div class="step-num">1</div>
           <h3>Открой @zohanshop_bot</h3>
-          <p>Нажми «Запустить» и активируй 7 дней бесплатного теста — карта не требуется.</p>
+          <p>Активируй 7 дней бесплатного теста (нужна подписка на канал @autobot_playerok) — банковская карта не нужна.</p>
         </div>
-        <div class="step-bubble">
+        <div class="step-card">
           <div class="step-num">2</div>
           <h3>Войди по коду с почты</h3>
-          <p>Введи почту от Playerok и одноразовый код из письма. Пароль от аккаунта не нужен.</p>
+          <p>Введи email от Playerok и одноразовый код из письма. Пароль не требуется, а выделенный защищённый IP выдаётся сам.</p>
         </div>
-        <div class="step-bubble">
+        <div class="step-card">
           <div class="step-num">3</div>
-          <h3>Включи нужные кнопки</h3>
-          <p>Бот сам загрузит витрину, историю сделок и Премиума — и начнёт обслуживать заказы 24/7.</p>
+          <h3>Включи нужные модули</h3>
+          <p>Пройди мини-настройку за 1 минуту: бот подтянет витрину, историю сделок и Премиума и начнёт работать 24/7.</p>
         </div>
       </div>
     </div>
@@ -540,71 +632,53 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="sec-tag">Прозрачные тарифы</div>
-        <h2 class="sec-title">Окупается с первых 2–3 продаж</h2>
-        <p class="sec-sub">Все тарифы включают полный функционал бота и подключение до 7 магазинов Playerok.</p>
+        <h2 class="sec-title">Все функции открыты на любом тарифе</h2>
+        <p class="sec-sub">Подключай до 7 магазинов Playerok в одном боте — окупается с первых 2–3 продаж.</p>
       </div>
       <div class="price-grid">
         <div class="price-card">
-          <span class="price-badge">Тест-драйв</span>
-          <div class="price-val">0 ₽</div>
-          <div class="price-sub">7 дней бесплатно · 1 раз на аккаунт</div>
-          <ul class="price-list">
+          <span class="p-badge">Тест-драйв</span>
+          <div class="p-val">0 ₽</div>
+          <div class="p-sub">7 дней бесплатно · 1 раз на аккаунт</div>
+          <ul class="p-list">
             <li>Все модули без ограничений</li>
-            <li>Автовыдача, аналитика и ROI</li>
-            <li>До 7 магазинов Playerok</li>
-            <li>Нужна подписка на @autobot_playerok</li>
+            <li>Автовыдача, буст, аналитика и ROI</li>
+            <li>До 7 магазинов + выделенный IP</li>
+            <li>Условие: подписка на @autobot_playerok</li>
           </ul>
-          <button type="button" class="btn-inline" onclick="openPayModal('7 дней бесплатно (0 ₽)', 'https://t.me/zohanshop_bot?start=buy_7')">Активировать 7 дней</button>
+          <button type="button" class="btn-ghost" onclick="openPayModal('7 дней бесплатно (0 ₽)', 'https://t.me/zohanshop_bot?start=buy_7')">Попробовать бесплатно</button>
         </div>
 
         <div class="price-card">
-          <span class="price-badge">На месяц</span>
-          <div class="price-val">359 ₽</div>
-          <div class="price-sub">30 дней · +3 бонусных дня с триала</div>
-          <ul class="price-list">
+          <span class="p-badge">На месяц</span>
+          <div class="p-val">359 ₽</div>
+          <div class="p-sub">30 дней · +3 бонусных дня с триала</div>
+          <ul class="p-list">
             <li>Все модули и обновления 24/7</li>
-            <li>Учёт Премиума, буста и Юнит-экономики</li>
-            <li>До 7 магазинов с выделенными прокси</li>
+            <li>Чистая прибыль, ROI и отчёт 1–365 дн.</li>
+            <li>До 7 магазинов с авто-выделенным IP</li>
             <li>Выгрузка CSV и сводка по МСК</li>
           </ul>
-          <button type="button" class="btn-tg" onclick="openPayModal('30 дней — 359 ₽ (+3 дня с триала)', 'https://t.me/zohanshop_bot?start=buy_30')">Подключить 30 дней</button>
+          <button type="button" class="btn-primary" onclick="openPayModal('30 дней — 359 ₽ (+3 дня с триала)', 'https://t.me/zohanshop_bot?start=buy_30')">Подключить 30 дней</button>
         </div>
 
         <div class="price-card featured">
-          <span class="price-badge">🔥 Выгодно · −36%</span>
-          <div class="price-val">689 ₽</div>
-          <div class="price-sub">90 дней (~230 ₽/мес) · +10 дней с триала</div>
-          <ul class="price-list">
+          <span class="p-badge">🔥 Выгодно · −36%</span>
+          <div class="p-val">689 ₽</div>
+          <div class="p-sub">90 дней (~230 ₽/мес) · +10 дней с триала</div>
+          <ul class="p-list">
             <li>Все модули и обновления 24/7</li>
-            <li>Учёт Премиума, буста и Юнит-экономики</li>
-            <li>До 7 магазинов с выделенными прокси</li>
+            <li>Чистая прибыль, ROI и отчёт 1–365 дн.</li>
+            <li>До 7 магазинов с авто-выделенным IP</li>
             <li>Приоритетная поддержка в Telegram</li>
           </ul>
-          <button type="button" class="btn-tg" onclick="openPayModal('90 дней — 689 ₽ (+10 дней с триала)', 'https://t.me/zohanshop_bot?start=buy_90')">Подключить 90 дней</button>
+          <button type="button" class="btn-primary" onclick="openPayModal('90 дней — 689 ₽ (+10 дней с триала)', 'https://t.me/zohanshop_bot?start=buy_90')">Подключить 90 дней</button>
         </div>
       </div>
 
-      <div class="ref-bar">
-        <div>🎁 <b>Реферальная программа:</b> пригласи друга-продавца по своей ссылке в боте — получи <b>+7 дней</b> к подписке автоматически после его оплаты.</div>
-        <a class="btn-inline" href="https://t.me/zohanshop_bot" target="_blank" rel="noopener">Получить ссылку в боте</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="guides">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-tag">База знаний</div>
-        <h2 class="sec-title">Подробно о каждом инструменте</h2>
-      </div>
-      <div class="guides-row">
-        <a class="guide-chip" href="/avtovydacha.html">🎁 Автовыдача товаров</a>
-        <a class="guide-chip" href="/analitika.html">📈 Аналитика и прибыль</a>
-        <a class="guide-chip" href="/avtobust.html">⬆️ Автобуст в топ</a>
-        <a class="guide-chip" href="/avtovystavlenie.html">♻️ Автовыставление лотов</a>
-        <a class="guide-chip" href="/avtopodtverzhdenie.html">🏁 Автоподтверждение</a>
-        <a class="guide-chip" href="/avtootvety.html">🧠 Умные автоответы</a>
-        <a class="guide-chip" href="/sravnenie.html">⚖️ Сравнение возможностей</a>
+      <div class="ref-banner">
+        <div>🎁 <b>Реферальная программа:</b> пригласи друга-продавца по своей ссылке внутри бота — получи <b>+7 дней</b> автоматически после его оплаты.</div>
+        <a class="btn-ghost btn-sm" href="https://t.me/zohanshop_bot" target="_blank" rel="noopener">Забрать ссылку в боте</a>
       </div>
     </div>
   </section>
@@ -615,125 +689,86 @@
         <div class="sec-tag">Частые вопросы</div>
         <h2 class="sec-title">Коротко о главном</h2>
       </div>
-      <div class="faq-list">
+      <div class="faq-grid">
         <details class="faq-item">
           <summary>Безопасно ли подключать магазин? Нужен ли пароль?</summary>
-          <p>Пароль от Playerok не требуется. Вход выполняется по одноразовому коду с почты (или cookie-токену), сессия хранится изолированно, а для каждого клиентского магазина можно использовать отдельный прокси.</p>
+          <p>Пароль от Playerok не нужен. Вход идёт по одноразовому коду с почты, токены шифруются в базе, а каждому подключённому магазину автоматически выдаётся отдельный защищённый IP-туннель с автопроверкой и автозаменой при сбое.</p>
         </details>
         <details class="faq-item">
-          <summary>Как бот считает Премиум и буст в чистой прибыли?</summary>
-          <p>Бот автоматически синхронизирует историю транзакций баланса Playerok (включая списания с замороженного баланса и ручные публикации с Премиумом) и раздельно вычитает их из чистой прибыли, а в разделе «Юнит-экономика (ROI)» показывает долю рекламы и маржу по каждому товару.</p>
+          <summary>Как бот считает чистую прибыль, Премиум и буст?</summary>
+          <p>Бот подтягивает историю сделок и реальные списания Премиума и буста прямо с баланса Playerok, вычитает комиссии 10%/20%, вывод 6% и закупочную себестоимость. В разделе «Юнит-экономика (ROI)» видна маржа по каждому товару, а в «Отчёте по дням» — разбивка за любой период от 1 до 365 дней.</p>
         </details>
         <details class="faq-item">
           <summary>Нужно ли держать компьютер или телефон включённым?</summary>
-          <p>Нет. Бот работает на облачном сервере 24/7 — достаточно настроить его один раз в Telegram.</p>
+          <p>Нет. Бот работает на облачном сервере 24/7 — достаточно настроить его один раз с телефона в Telegram.</p>
         </details>
         <details class="faq-item">
           <summary>Сколько магазинов можно подключить на одной подписке?</summary>
-          <p>До 7 аккаунтов Playerok одновременно на одном тарифе, с переключением в 1 клик и общей статистикой по всем профилям.</p>
+          <p>До 7 аккаунтов Playerok одновременно на любом тарифе, с переключением в 1 клик, переносом шаблонов и общей статистикой по всем магазинам.</p>
         </details>
       </div>
     </div>
   </section>
 </main>
-
 <footer>
   <div class="wrap">
-    <div class="foot-grid">
+    <div class="foot-guides">
+      <a href="/">Главная</a>
+      <a href="/avtovydacha.html">🎁 Автовыдача 24/7</a>
+      <a href="/avtobust.html">🚀 Буст в топ</a>
+      <a href="/avtovystavlenie.html">♻️ Автовыставление</a>
+      <a href="/analitika.html">📈 Аналитика и ROI</a>
+      <a href="/avtopodtverzhdenie.html">🏁 Автоподтверждение</a>
+      <a href="/avtootvety.html">🧠 Умные ответы</a>
+      <a href="/sravnenie.html">⚖️ Почему AutoBot</a>
+    </div>
+    <div class="foot-top">
       <div>
-        <div style="font-weight:700;color:var(--tg-text);margin-bottom:4px;">⚡ AutoBot Playerok 24/7</div>
-        <div>Поддержка: <a href="https://t.me/entoniq" target="_blank" rel="noopener" style="color:var(--tg-blue);">@entoniq</a> · Канал: <a href="https://t.me/autobot_playerok" target="_blank" rel="noopener" style="color:var(--tg-blue);">@autobot_playerok</a></div>
+        <div style="font-weight:800;color:#fff;margin-bottom:4px;">⚡ AutoBot Playerok 24/7</div>
+        <div>Бот: <a href="https://t.me/zohanshop_bot" target="_blank" rel="noopener" style="color:var(--cyan);">@zohanshop_bot</a> · Канал: <a href="https://t.me/autobot_playerok" target="_blank" rel="noopener" style="color:var(--cyan);">@autobot_playerok</a> · Поддержка: <a href="https://t.me/entoniq" target="_blank" rel="noopener" style="color:var(--cyan);">@entoniq</a></div>
       </div>
-      <div class="foot-links">
+      <div class="foot-legal">
         <a href="/privacy.html">Политика конфиденциальности</a>
         <a href="/offer.html">Публичная оферта</a>
         <a href="/cookies.html">Политика cookie</a>
       </div>
     </div>
-    <p class="foot-disclaimer">
-      AutoBot Playerok 24/7 — независимый сервис автоматизации для продавцов. Сервис не аффилирован с площадкой Playerok и не является её официальным продуктом.
+    <p class="foot-disc">
+      © 2026 AutoBot Playerok 24/7 — независимый сервис автоматизации для продавцов. Сервис не аффилирован с площадкой Playerok и не является её официальным продуктом.
     </p>
   </div>
 </footer>
 
-<!-- Payment / Start Modal -->
+<div class="cookie-bar" id="cookie-bar">
+  <div>Мы используем файлы cookie и Яндекс.Метрику для корректной работы сайта. Подробнее — в <a href="/cookies.html">Политике cookie</a>.</div>
+  <button type="button" class="btn-primary btn-sm" style="white-space:nowrap;" onclick="acceptCookies()">Понятно</button>
+</div>
+
+<script>
+  function acceptCookies() {
+    try { localStorage.setItem('ab_cookie_ok', '1'); } catch (e) {}
+    var el = document.getElementById('cookie-bar');
+    if (el) el.classList.remove('show');
+  }
+  try {
+    if (!localStorage.getItem('ab_cookie_ok')) {
+      var el = document.getElementById('cookie-bar');
+      if (el) el.classList.add('show');
+    }
+  } catch (e) {}
+</script>
 <div class="modal-bg" id="pay-modal" onclick="if(event.target===this)closePayModal()">
   <div class="modal-card">
     <h3 id="pay-modal-title">Подключение тарифа</h3>
-    <p>Нажми кнопку ниже — откроется Telegram-бот <b>@zohanshop_bot</b> с уже выбранным тарифом.</p>
-    <a id="pay-modal-link" class="btn-tg" style="width:100%;padding:13px;" href="https://t.me/zohanshop_bot?start=buy_7" target="_blank" rel="noopener">Открыть @zohanshop_bot в Telegram →</a>
-    <button type="button" class="btn-inline" style="width:100%;margin-top:8px;" onclick="closePayModal()">Закрыть</button>
+    <p>Нажми кнопку ниже — откроется Telegram-бот <b>@zohanshop_bot</b> с выбранным тарифом. Оплата через ЮKassa (СБП, карты РФ, ЮMoney, SberPay, T-Pay) подтверждается за 5–10 секунд.</p>
+    <a id="pay-modal-link" class="btn-primary" style="width:100%;" href="https://t.me/zohanshop_bot?start=buy_7" target="_blank" rel="noopener">Открыть @zohanshop_bot →</a>
+    <button type="button" class="btn-ghost" style="width:100%;margin-top:8px;" onclick="closePayModal()">Закрыть</button>
     <div class="modal-legal">
       Продолжая, вы принимаете условия <a href="/offer.html">Публичной оферты</a> и <a href="/privacy.html">Политики конфиденциальности</a>.
     </div>
   </div>
 </div>
-
-<!-- Cookie Banner -->
-<div class="cookie-bar" id="cookie-bar">
-  <div>Мы используем файлы cookie и Яндекс.Метрику для корректной работы сайта. Подробнее — в <a href="/cookies.html">Политике cookie</a>.</div>
-  <button type="button" class="btn-tg" style="padding:8px 14px;font-size:13px;white-space:nowrap;" onclick="acceptCookies()">Понятно</button>
-</div>
-
 <script>
-  const SCREENS = {
-    stats: `
-      <span class="t-head">📈 Аналитика · @your_shop</span>
-      <span class="t-line t-muted">📅 Сегодня с 00:00 МСК · Чисто продажи</span>
-      <span class="t-line" style="margin-top:8px;">💰 Чистая прибыль: <span class="t-green">2 840 ₽</span></span>
-      <span class="t-line t-muted">⏱ К этому времени вчера: +31.4%</span>
-      <span class="t-line" style="margin-top:8px;">📦 Продано сегодня: <b>14 шт.</b></span>
-      <span class="t-line">├ Выручка: <b>+4 120 ₽</b></span>
-      <span class="t-line">├ Комиссия Playerok (10%/20%): <b>−740 ₽</b></span>
-      <span class="t-line">├ Комиссия на вывод (6%): <b>−203 ₽</b></span>
-      <span class="t-line">├ ⭐️ Премиум: <b>−287 ₽</b> · ⬆️ Буст: <b>−50 ₽</b></span>
-      <span class="t-line">└ Итого чистыми: <span class="t-green">2 840 ₽</span></span>
-      <span class="t-time">10:15 ✓✓</span>
-    `,
-    roi: `
-      <span class="t-head">💎 Юнит-экономика (ROI) · 30 дней</span>
-      <span class="t-line">├ Выручка: <b>84 600 ₽</b> (312 шт.)</span>
-      <span class="t-line">├ Премиум и буст: <b>−9 450 ₽</b> (11.2%)</span>
-      <span class="t-line">└ Итого чистыми: <span class="t-green">54 910 ₽</span> (маржа <b>64.9%</b>)</span>
-      <span class="t-line" style="margin-top:8px;"><b>Топ товаров по прибыли:</b></span>
-      <span class="t-line">1. Подписка 12 мес — 98 шт. · <span class="t-green">+26 460 ₽</span> (72%)</span>
-      <span class="t-line">2. Ключ активации — 124 шт. · <span class="t-green">+19 840 ₽</span> (68%)</span>
-      <span class="t-line">3. <span class="t-amber">⚠️</span> Аккаунт тест — 19 шт. · <b>+890 ₽</b> (24%)</span>
-      <span class="t-time">10:16 ✓✓</span>
-    `,
-    delivery: `
-      <span class="t-head">⚡ Новый заказ #48219 — выдан автоматически</span>
-      <span class="t-line">👤 Покупатель: <b>@alex_pro</b></span>
-      <span class="t-line">📦 Товар: <b>Подписка 12 мес [Автовыдача]</b></span>
-      <span class="t-line">💵 Сумма: <b>390 ₽</b> → чистыми <span class="t-green">+293 ₽</span></span>
-      <span class="t-line" style="margin-top:8px;">✅ Ключ отправлен в чат за <b>1.4 сек</b></span>
-      <span class="t-line">🏁 Заказ отмечен выполненным</span>
-      <span class="t-line">♻️ Лот возвращён на витрину (Умный режим)</span>
-      <span class="t-line t-muted">📦 Остаток ключей в очереди: 42 шт.</span>
-      <span class="t-time">10:17 ✓✓</span>
-    `,
-    panel: `
-      <span class="t-head">🎛 Панель управления · @your_shop 🟢</span>
-      <span class="t-line">Баланс: <b>1 420 ₽</b> | 🔒 <b>3 890 ₽</b> • Лотов: <b>24</b></span>
-      <span class="t-line t-muted" style="margin-top:8px;">Активные модули 24/7:</span>
-      <span class="t-line">├ 🎁 Выдача товаров: <b>🟢 Вкл</b></span>
-      <span class="t-line">├ 🏁 Автоподтверждение: <b>🟢 Вкл</b></span>
-      <span class="t-line">├ ♻️ Автовыставление: <b>🟢 Умный</b></span>
-      <span class="t-line">├ ⏳ Напоминания: <b>🟢 Вкл (МСК)</b></span>
-      <span class="t-line">└ 🧠 Умные ответы: <b>🟢 Вкл</b></span>
-      <span class="t-time">10:18 ✓✓</span>
-    `
-  };
-
-  const screenEl = document.getElementById('tg-screen');
-  const tabBtns = document.querySelectorAll('.tg-kb-btn[data-tab]');
-  function setTab(key) {
-    screenEl.innerHTML = SCREENS[key] || SCREENS.stats;
-    tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === key));
-  }
-  tabBtns.forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
-  setTab('stats');
-
   function openPayModal(title, url) {
     document.getElementById('pay-modal-title').textContent = title;
     document.getElementById('pay-modal-link').href = url;
@@ -742,15 +777,6 @@
   function closePayModal() {
     document.getElementById('pay-modal').classList.remove('open');
   }
-  function acceptCookies() {
-    try { localStorage.setItem('ab_cookie_ok', '1'); } catch (e) {}
-    document.getElementById('cookie-bar').classList.remove('show');
-  }
-  try {
-    if (!localStorage.getItem('ab_cookie_ok')) {
-      document.getElementById('cookie-bar').classList.add('show');
-    }
-  } catch (e) {}
 </script>
 </body>
 </html>
