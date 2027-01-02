@@ -48,6 +48,7 @@ jobs:
           print(f"Updated site to v{ver}")
           EOF
       - name: Commit and push if changed
+        id: commit
         run: |
           git config user.name "AutoBot Deployer"
           git config user.email "actions@github.com"
@@ -55,4 +56,36 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Auto-update site $(cat .site_version)"
             git push
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
           fi
+      - name: Notify IndexNow (Yandex & Bing)
+        if: steps.commit.outputs.pushed == 'true' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: |
+          python3 - << 'EOF'
+          import json, pathlib, re, urllib.request
+
+          key = "e7b4c9a2f1d84063b5e2a9c1f4d7803e"
+          sm = pathlib.Path("sitemap.xml").read_text(encoding="utf-8")
+          urls = re.findall(r"<loc>(https://autobot-playerok\.ru[^<]+)</loc>", sm)
+          payload = json.dumps({
+              "host": "autobot-playerok.ru",
+              "key": key,
+              "keyLocation": f"https://autobot-playerok.ru/{key}.txt",
+              "urlList": urls,
+          }).encode("utf-8")
+          for endpoint in ("https://yandex.com/indexnow", "https://api.indexnow.org/indexnow"):
+              try:
+                  req = urllib.request.Request(
+                      endpoint,
+                      data=payload,
+                      headers={"Content-Type": "application/json; charset=utf-8", "User-Agent": "AutoBot-IndexNow/1.0"},
+                      method="POST",
+                  )
+                  with urllib.request.urlopen(req, timeout=15) as r:
+                      print(endpoint, "HTTP", r.status)
+              except Exception as exc:
+                  print(endpoint, "ERR", exc)
+          EOF
