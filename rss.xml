@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>AutoBot Playerok — Гайды</title>
+    <link>https://autobot-playerok.ru/guides.html</link>
+    <description>Практические инструкции для продавцов Playerok: настройка автовыдачи, расчёт комиссий и прибыли, контроль продвижения и безопасность магазина.</description>
+    <language>ru</language>
+    <atom:link href="https://autobot-playerok.ru/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Гайды Playerok: автовыдача, комиссии, продвижение и безопасность | AutoBot</title>
+      <link>https://autobot-playerok.ru/guides.html</link>
+      <description>Практические инструкции для продавцов Playerok: настройка автовыдачи, расчёт комиссий и прибыли, контроль продвижения и безопасность магазина.</description>
+      <guid isPermaLink="true">https://autobot-playerok.ru/guides.html</guid>
+      <pubDate>Sat, 02 Jan 2027 13:53:54 GMT</pubDate>
+    </item>
+    <item>
+      <title>Как настроить автовыдачу на Playerok: пошаговый гайд | AutoBot</title>
+      <link>https://autobot-playerok.ru/guide-avtovydacha-playerok.html</link>
+      <description>Пошаговая настройка автовыдачи Playerok в Telegram: правила и склад ключей, старый item_id, проверка лотов и незавершённые выдачи без дублей.</description>
+      <guid isPermaLink="true">https://autobot-playerok.ru/guide-avtovydacha-playerok.html</guid>
+      <pubDate>Sat, 02 Jan 2027 13:53:54 GMT</pubDate>
+    </item>
+    <item>
+      <title>Комиссии Playerok и чистая прибыль: расчёт цены | AutoBot</title>
+      <link>https://autobot-playerok.ru/guide-komissiya-playerok.html</link>
+      <description>Комиссии Playerok 10% и 20%, вывод, себестоимость и бусты: разберите формулу прибыли, цену безубыточности и целевую маржу 25% на конкретном примере.</description>
+      <guid isPermaLink="true">https://autobot-playerok.ru/guide-komissiya-playerok.html</guid>
+      <pubDate>Sat, 02 Jan 2027 13:53:54 GMT</pubDate>
+    </item>
+    <item>
+      <title>Как продвигать лоты в топ Playerok и считать ROI | AutoBot</title>
+      <link>https://autobot-playerok.ru/guide-top-playerok.html</link>
+      <description>Как продвигать лоты Playerok: дневной бюджет на буст, окупаемость лотов, прибыльные часы МСК и контроль маржи без лишних расходов.</description>
+      <guid isPermaLink="true">https://autobot-playerok.ru/guide-top-playerok.html</guid>
+      <pubDate>Sat, 02 Jan 2027 13:53:54 GMT</pubDate>
+    </item>
+    <item>
+      <title>Безопасность магазина Playerok: ключи и данные | AutoBot</title>
+      <link>https://autobot-playerok.ru/guide-bezopasnost-playerok.html</link>
+      <description>Как безопаснее вести несколько магазинов Playerok: изоляция подключений, контроль выдачи ключей, семь локальных резервных копий и ручная проверка.</description>
+      <guid isPermaLink="true">https://autobot-playerok.ru/guide-bezopasnost-playerok.html</guid>
+      <pubDate>Sat, 02 Jan 2027 13:53:54 GMT</pubDate>
+    </item>
+  </channel>
+</rss>
