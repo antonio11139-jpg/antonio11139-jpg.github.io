@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
 Sitemap: https://autobot-playerok.ru/sitemap.xml
-Host: https://autobot-playerok.ru
